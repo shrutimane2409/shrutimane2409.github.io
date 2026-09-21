@@ -9,7 +9,7 @@
 export const profile = {
   name: 'Shruti Mane',
   role: 'Software Engineer / Full-Stack Developer',
-  github: 'https://github.com/shrutii09',
+  github: 'https://github.com/shrutimane2409',
   linkedin: 'https://www.linkedin.com/in/shrutimane9',
   email: 'shrutimane2409@gmail.com',
   headline: ["Hi, I'm Shruti Mane,", 'Full-Stack', '.NET Developer.'],
@@ -190,7 +190,7 @@ export const settleFlow = {
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'SettleFlow',
   category: 'Independent / Distributed Payment Platform',
-  github: 'https://github.com/shrutii09',
+  github: 'https://github.com/shrutimane2409',
   positioning: 'Watching a payment move through risk, fraud and settlement in real time.',
   description:
     'An event-driven payment platform with independent Fraud, Settlement and Notification services using Kafka/Redpanda for asynchronous processing - built on .NET, ASP.NET Core and PostgreSQL.',
@@ -219,7 +219,7 @@ export const aiToolkit = {
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'AI Toolkit / QueryPilot',
   category: 'Independent / GenAI + Backend',
-  github: 'https://github.com/shrutii09',
+  github: 'https://github.com/shrutimane2409',
   positioning: 'Natural language in. Validated, read-only SQL out.',
   description:
     'A full-stack GenAI assistant that converts natural-language questions into SQL and executes approved read-only queries against PostgreSQL - built on .NET, ASP.NET Core, Clean Architecture and a React/TypeScript interface.',
@@ -271,7 +271,7 @@ export const contact = {
   heading: "Let's build something.",
   body:
     "I'm looking for backend or full-stack roles where I can build on my .NET background while growing into distributed systems and AI. Happy to talk about any of the projects above, or just chat about .NET and system design.",
-  github: 'https://github.com/shrutii09',
+  github: 'https://github.com/shrutimane2409',
   linkedin: 'https://www.linkedin.com/in/shrutimane9',
   email: 'shrutimane2409@gmail.com',
 }

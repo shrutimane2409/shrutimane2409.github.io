@@ -63,7 +63,7 @@ Already set up at `.github/workflows/deploy.yml`, deploys on every push to `main
 In **Settings -> Pages**, set **Source** to **GitHub Actions**.
 
 If deploying to a project page (`github.io/<repo-name>/`), set `base` in `vite.config.ts`
-to `'/<repo-name>/'` first. Leave `base: '/'` for a user page (`shrutii09.github.io`).
+to `'/<repo-name>/'` first. Leave `base: '/'` for a user page (`shrutimane2409.github.io`).
 
 ### Option B - `gh-pages` CLI
 
