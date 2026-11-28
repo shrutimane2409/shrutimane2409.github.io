@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // All factual claims here are grounded in the resume provided directly, or in
-// the project information given for SettleFlow / AI Toolkit / ContentGen.
+// the project information given for SettleFlow / AI Toolkit / ContentGen,
+// and the Compass project README.
 // Nothing here is invented - dates, titles, technologies, metrics and
 // responsibilities all trace back to something stated. Where something
 // wasn't given, it's left out rather than guessed at.
@@ -183,9 +184,37 @@ export const contentGen = {
 
 // -------------------------- Independent Engineering -------------------------
 
+export const compass = {
+  id: 'compass',
+  number: '03',
+  accent: 'var(--color-accent)',
+  accentGlow: 'rgba(93,231,255,0.22)',
+  name: 'Compass',
+  category: 'Independent / AI Agents + RAG',
+  github: 'https://github.com/shrutimane2409/compass',
+  live: 'https://compass-tau-three.vercel.app',
+  positioning: "Choosing a master's abroad, with every number sourced and explained.",
+  description:
+    "An independent counsellor for Indian students choosing a master's in Ireland. It ranks courses by eligibility, real total cost and fit, explains every result, and links every fact to the official page it came from - built on .NET, Python, LangGraph and PostgreSQL + pgvector.",
+  tech: ['C#', '.NET 10', 'ASP.NET Core', 'Python', 'FastAPI', 'LangGraph', 'LangChain', 'PostgreSQL + pgvector', 'React', 'TypeScript', 'OpenTelemetry'],
+  keyAreas: [
+    'Deterministic .NET rules engine decides eligibility and total cost - AI can rank by fit, never change a fact',
+    'RAG over official university pages with checked citations (hit@6 = 1.00, MRR = 0.84 on real student questions)',
+    'Step-limited LangGraph counsellor agent with read-only tools, plus a what-if budget simulator',
+    'Resilience built in: circuit breaker, Groq to Gemini fallback, rate limits and graceful degradation',
+    'Deployed on free tiers (Vercel, Render, Neon) with CI, nightly golden-profile checks and uptime monitoring',
+  ],
+  split: [
+    { code: 'Eligibility', ai: 'Understanding interests and goals' },
+    { code: 'Total cost and budget fit', ai: 'Course-fit scoring (embeddings)' },
+    { code: 'Data freshness flags', ai: 'Grounded answers with citations' },
+    { code: 'Ranking formula', ai: 'Counsellor agent, read-only tools' },
+  ],
+}
+
 export const settleFlow = {
   id: 'settleflow',
-  number: '03',
+  number: '04',
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'SettleFlow',
@@ -214,7 +243,7 @@ export const settleFlow = {
 
 export const aiToolkit = {
   id: 'aitoolkit',
-  number: '04',
+  number: '05',
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'AI Toolkit / QueryPilot',
@@ -249,20 +278,20 @@ export const stackLayers = [
   { id: 'backend', label: 'Backend', items: ['C#', '.NET', 'ASP.NET Core', 'REST APIs', 'Entity Framework Core'] },
   { id: 'data', label: 'Data', items: ['SQL Server', 'PostgreSQL', 'MySQL', 'Elasticsearch'] },
   { id: 'distributed', label: 'Distributed Systems', items: ['Apache Kafka', 'Redpanda', 'Docker', 'Kubernetes'] },
-  { id: 'ai', label: 'AI', items: ['OpenAI API', 'Ollama', 'Llama 3.2', 'LLM Integration'] },
+  { id: 'ai', label: 'AI', items: ['OpenAI API', 'LangChain / LangGraph', 'RAG + pgvector', 'Ollama', 'Llama 3.2', 'LLM Integration'] },
   { id: 'cloud', label: 'Cloud / DevOps', items: ['Microsoft Azure', 'Azure DevOps', 'Azure Blob Storage', 'Git', 'GitHub Actions'] },
   { id: 'observability', label: 'Observability', items: ['OpenTelemetry', 'Prometheus', 'Grafana', 'JMeter / Load Testing'] },
 ]
 
 // which projects use which stack layer - powers the hover-to-highlight interaction
 export const stackToProjects: Record<string, string[]> = {
-  frontend: ['contentgen', 'aitoolkit'],
-  backend: ['schoolwear', 'contentgen', 'settleflow', 'aitoolkit'],
-  data: ['schoolwear', 'settleflow', 'aitoolkit'],
+  frontend: ['contentgen', 'compass', 'aitoolkit'],
+  backend: ['schoolwear', 'contentgen', 'compass', 'settleflow', 'aitoolkit'],
+  data: ['schoolwear', 'compass', 'settleflow', 'aitoolkit'],
   distributed: ['settleflow'],
-  ai: ['contentgen', 'aitoolkit'],
-  cloud: ['schoolwear', 'settleflow'],
-  observability: ['schoolwear', 'settleflow'],
+  ai: ['contentgen', 'compass', 'aitoolkit'],
+  cloud: ['schoolwear', 'compass', 'settleflow'],
+  observability: ['schoolwear', 'compass', 'settleflow'],
 }
 
 // -------------------------- Contact -----------------------------------------

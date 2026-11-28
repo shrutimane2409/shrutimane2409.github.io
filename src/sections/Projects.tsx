@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { schoolWear, contentGen, settleFlow, aiToolkit } from '../data/content'
+import { schoolWear, contentGen, compass, settleFlow, aiToolkit } from '../data/content'
+import schoolWearCover from '../assets/covers/schoolwear.webp'
+import contentGenCover from '../assets/covers/contentgen.webp'
+import compassCover from '../assets/covers/compass.webp'
+import settleFlowCover from '../assets/covers/settleflow.webp'
+import aiToolkitCover from '../assets/covers/querypilot.webp'
 import { Schematic } from '../components/Schematic'
 import { SectionIntro } from './About'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -55,6 +60,7 @@ export function Projects() {
           />
         </div>
 
+        <CompassScene />
         <SettleFlowScene />
         <AiToolkitScene />
       </section>
@@ -62,13 +68,39 @@ export function Projects() {
   )
 }
 
+function ProjectCover({ src, alt }: { src: string; alt: string }) {
+  return (
+    <figure
+      className="mb-10 overflow-hidden rounded-[6px] border"
+      style={{
+        borderColor: 'var(--color-line)',
+        boxShadow: 'inset 0 2px 0 0 var(--color-accent), 0 24px 60px -30px rgba(93,231,255,0.25)',
+      }}
+    >
+      <img
+        src={src}
+        alt={alt}
+        width={1800}
+        height={1013}
+        loading="lazy"
+        decoding="async"
+        className="block h-auto w-full"
+      />
+    </figure>
+  )
+}
+
 function SceneShell({
   number,
   tag,
+  cover,
+  coverAlt,
   children,
 }: {
   number: string
   tag: string
+  cover?: string
+  coverAlt?: string
   children: ReactNode
 }) {
   const ref = useReveal()
@@ -86,6 +118,8 @@ function SceneShell({
 
           <span>{tag}</span>
         </div>
+
+        {cover && <ProjectCover src={cover} alt={coverAlt ?? ''} />}
 
         {children}
       </div>
@@ -170,6 +204,8 @@ function SchoolWearScene() {
     <SceneShell
       number={schoolWear.number}
       tag={schoolWear.category}
+      cover={schoolWearCover}
+      coverAlt="School Wear eCommerce platform: product catalogue with search and load-test results"
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div>
@@ -342,6 +378,11 @@ function ContentGenScene() {
           <span>{contentGen.category}</span>
         </div>
 
+        <ProjectCover
+          src={contentGenCover}
+          alt="ContentGen: a prompt flowing through an LLM into publish-ready copy"
+        />
+
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div>
             <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ink md:text-3xl">
@@ -430,6 +471,101 @@ function ContentGenScene() {
   )
 }
 
+function CompassScene() {
+  const accent = compass.accent
+
+  return (
+    <SceneShell
+      number={compass.number}
+      tag={compass.category}
+      cover={compassCover}
+      coverAlt="Compass: a compass rose on the route from India to Ireland beside a ranked course shortlist"
+    >
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+        <div>
+          <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ink md:text-3xl">
+            {compass.name}
+          </h3>
+
+          <p className="mt-3 max-w-md text-[16px] leading-relaxed text-ink/90">
+            {compass.positioning}
+          </p>
+
+          <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted">
+            {compass.description}
+          </p>
+
+          <div className="mt-6">
+            <TechTags tech={compass.tech} accent={accent} />
+            <KeyAreas items={compass.keyAreas} />
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-6">
+            {[
+              { href: compass.live, label: 'Live demo' },
+              { href: compass.github, label: 'View on GitHub' },
+            ].map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor-hover
+                className="inline-flex items-center gap-1.5 font-mono text-[12.5px] text-ink transition-colors"
+                onMouseEnter={(e) => (e.currentTarget.style.color = accent)}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '')}
+              >
+                {l.label} <ArrowUpRight size={13} />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <SceneVisual
+          accent={accent}
+          caption={{
+            left: 'CODE DECIDES FACTS. AI EXPLAINS.',
+            right: '.NET + PYTHON',
+          }}
+        >
+          <div className="grid grid-cols-2 gap-px overflow-hidden border border-line bg-[var(--color-line)] font-mono text-[11.5px]">
+            <p className="bg-bg-raised px-3 py-2.5 text-[10px] uppercase tracking-wide text-muted-2">
+              Decided by code (.NET)
+            </p>
+            <p
+              className="px-3 py-2.5 text-[10px] uppercase tracking-wide"
+              style={{ background: 'var(--color-bg-raised)', color: accent }}
+            >
+              Done by AI (Python)
+            </p>
+
+            {compass.split.map((row) => (
+              <div key={row.code} className="contents">
+                <p className="flex items-center gap-1.5 bg-bg-raised px-3 py-2.5 text-ink">
+                  <Check size={12} /> {row.code}
+                </p>
+                <p
+                  className="bg-bg-raised px-3 py-2.5 text-muted"
+                  style={{
+                    background: `color-mix(in srgb, ${accent} 5%, var(--color-bg-raised))`,
+                  }}
+                >
+                  {row.ai}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-5 text-[13px] leading-relaxed text-muted">
+            The AI can reorder courses through the fit score. It can never change whether a
+            student is eligible or what a course costs.
+          </p>
+        </SceneVisual>
+      </div>
+    </SceneShell>
+  )
+}
+
 function SettleFlowScene() {
   const accent = settleFlow.accent
   const [activeIdx, setActiveIdx] = useState(0)
@@ -453,6 +589,8 @@ function SettleFlowScene() {
     <SceneShell
       number={settleFlow.number}
       tag={settleFlow.category}
+      cover={settleFlowCover}
+      coverAlt="SettleFlow: a card payment moving through a Kafka event bus to fraud, settlement and notification services"
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div>
@@ -557,6 +695,8 @@ function AiToolkitScene() {
     <SceneShell
       number={aiToolkit.number}
       tag={aiToolkit.category}
+      cover={aiToolkitCover}
+      coverAlt="QueryPilot: a plain-English question turned into validated SQL and query results"
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div>
