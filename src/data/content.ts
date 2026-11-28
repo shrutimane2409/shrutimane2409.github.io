@@ -53,6 +53,10 @@ export interface ExperienceRole {
   whatIWorkedOn: string[]
   details: string[]
   projectId?: string
+  displayTitle: string
+  headline: string
+  short: string
+  metrics: { value: string; label: string }[]
 }
 
 export const experience: ExperienceRole[] = [
@@ -73,6 +77,14 @@ export const experience: ExperienceRole[] = [
       'Built and optimized ERP integrations, SQL Server data-access logic, Azure Blob Storage workflows and Elasticsearch-based product search to support automated catalog and inventory synchronization.',
     ],
     projectId: 'schoolwear',
+    displayTitle: 'Software Engineer',
+    headline: 'Backend performance · eCommerce',
+    short: 'Built .NET services and REST APIs for a global commerce platform. Led load testing and backend optimization across catalog, cart, checkout and order workflows.',
+    metrics: [
+      { value: '-64%', label: 'response time' },
+      { value: '400', label: 'concurrent users' },
+      { value: '~80K', label: 'requests' },
+    ],
   },
   {
     id: 'capgemini',
@@ -91,6 +103,14 @@ export const experience: ExperienceRole[] = [
       'Promoted from Analyst to Senior Analyst for taking ownership of critical application modules and delivering end-to-end backend and frontend enhancements.',
       'Mentored and led a team of 3 interns in .NET backend development (ASP.NET Core, SQL Server, REST APIs), sharing practices and Agile ways of working.',
     ],
+    displayTitle: 'Senior Analyst',
+    headline: '.NET full-stack · airport operations',
+    short: 'Built REST APIs and Angular features for an airport operations platform tracking 37K+ assets. Promoted from Analyst to Senior Analyst.',
+    metrics: [
+      { value: '37K+', label: 'assets' },
+      { value: '25+', label: 'secured API endpoints' },
+      { value: '3', label: 'interns mentored' },
+    ],
   },
 ]
 
@@ -101,6 +121,9 @@ export const education = [
     dates: '09/2026 - Present',
     location: 'Dublin, Ireland',
     coursework: ['Cloud Computing', 'Big Data Programming', 'Machine Learning with Python', 'Information Security', 'Data Science with Python'],
+    title: 'MSc Computer Science · University College Dublin',
+    sub: 'Negotiated Learning · Dublin, Ireland',
+    when: 'Sep 2026 - Present',
   },
   {
     school: "Bharati Vidyapeeth's College of Engineering for Women",
@@ -108,12 +131,15 @@ export const education = [
     dates: '2019 - 2023',
     location: 'Pune, India',
     extra: 'CGPA: 8.64/10',
+    title: 'BE Information Technology · Bharati Vidyapeeth',
+    sub: 'Pune, India · CGPA 8.64/10',
+    when: '2019 - 2023',
   },
 ]
 
 export const certifications = [
-  'Dotnet FullStack with Angular (Ocean L1 & L2) - Capgemini',
-  'Microsoft Certified: Azure Fundamentals (AZ-900)',
+  'Azure Fundamentals (AZ-900)',
+  '.NET Full Stack with Angular (Capgemini Ocean L1/L2)',
 ]
 
 // -------------------------- Professional Work -----------------------------
@@ -373,66 +399,49 @@ export const openSource = [
 
 // -------------------------- Technical stack (connected layers) ---------------
 
-// 'work' = used in professional roles, 'project' = used in independent projects
-export type SkillUse = 'work' | 'project'
-export interface Skill { name: string; use?: SkillUse }
-
-export const skillUseLabels: Record<SkillUse, string> = {
-  work: 'Used at work',
-  project: 'Used in projects',
-}
-
-// Stack in practice: each lane connects a principle, the proof behind it,
-// and the chain of technologies that delivered it.
-export const stackLanes = [
+// The stack, grouped by domain. The first item in each group is its anchor
+// technology (highlighted); scope says where the group was used.
+export const stackGroups = [
   {
     id: 'backend',
-    title: 'Production backend',
-    use: 'Used at work',
-    principle: 'Measure before tuning.',
-    body: 'JMeter tests exposed the bottlenecks before any backend change was made.',
-    proof: 'School Wear · Amla Commerce',
-    proofHref: '#project-schoolwear',
-    chain: ['C# / .NET', 'ASP.NET Core APIs', 'SQL Server · Elasticsearch', 'Azure'],
+    title: 'Backend engineering',
+    scope: 'Production',
+    tone: '#5DE7FF',
+    anchors: 2,
+    items: ['C#', '.NET', 'ASP.NET Core', 'REST APIs', 'Entity Framework Core', 'SQL Server', 'MySQL', 'Elasticsearch'],
   },
   {
     id: 'distributed',
     title: 'Distributed systems',
-    use: 'Built in projects',
-    principle: 'Plan for failure.',
-    body: 'Outbox, idempotency, retries and replay make payment events recoverable.',
-    proof: 'SettleFlow · .NET + Kafka',
-    proofHref: '#project-settleflow',
-    chain: ['.NET 10', 'Kafka · Redpanda', 'PostgreSQL', 'Docker · Kubernetes', 'OpenTelemetry'],
+    scope: 'Projects',
+    tone: '#A78BFA',
+    anchors: 1,
+    items: ['Kafka', 'Redpanda', 'PostgreSQL', 'Docker', 'Kubernetes', 'OpenTelemetry'],
   },
   {
     id: 'ai',
-    title: 'Applied AI',
-    use: 'Work + projects',
-    principle: 'Keep facts deterministic.',
-    body: 'Code decides eligibility and cost; AI explains fit without changing the facts.',
-    proof: 'Compass · .NET + RAG',
-    proofHref: '#project-compass',
-    chain: ['OpenAI APIs', 'Python · FastAPI', 'RAG · pgvector', 'LangGraph · Ollama'],
+    title: 'AI engineering',
+    scope: 'Work + projects',
+    tone: '#6EE7B7',
+    anchors: 1,
+    items: ['OpenAI API', 'Python', 'FastAPI', 'LangChain', 'LangGraph', 'pgvector', 'Ollama'],
   },
-]
-
-// Everything else in the toolbox, marked by where it was used.
-export const toolbox: Skill[] = [
-  { name: 'Angular', use: 'work' },
-  { name: 'TypeScript', use: 'work' },
-  { name: 'HTML5 / CSS3', use: 'work' },
-  { name: 'Entity Framework Core', use: 'work' },
-  { name: 'MySQL', use: 'work' },
-  { name: 'Azure DevOps', use: 'work' },
-  { name: 'Azure Blob Storage', use: 'work' },
-  { name: 'Git', use: 'work' },
-  { name: 'JMeter', use: 'work' },
-  { name: 'React', use: 'project' },
-  { name: 'GitHub Actions', use: 'project' },
-  { name: 'Prometheus', use: 'project' },
-  { name: 'Grafana', use: 'project' },
-  { name: 'Llama 3.2', use: 'project' },
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    scope: 'Work + projects',
+    tone: '#FBBF24',
+    anchors: 1,
+    items: ['Angular', 'React', 'TypeScript', 'HTML5 / CSS3'],
+  },
+  {
+    id: 'platform',
+    title: 'Platform',
+    scope: 'Work + projects',
+    tone: '#FB7185',
+    anchors: 1,
+    items: ['Azure', 'GitHub Actions', 'Azure DevOps', 'Azure Blob Storage', 'Git', 'JMeter', 'Prometheus', 'Grafana'],
+  },
 ]
 
 // which projects use which stack layer - powers the hover-to-highlight interaction
