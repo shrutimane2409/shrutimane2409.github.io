@@ -27,10 +27,10 @@ export function Hero() {
         <div>
           <div className="hero-reveal mb-6 flex items-center gap-2.5">
             <span className="h-px w-7 bg-accent" />
-            <span className="label">{profile.name} / Software Engineer</span>
+            <span className="label">{profile.role}</span>
           </div>
 
-          <h1 className="hero-reveal font-display text-[13.5vw] font-extrabold uppercase leading-[0.98] tracking-tight sm:text-6xl md:text-[3.4rem] lg:text-6xl">
+          <h1 className="hero-reveal font-display text-[8.6vw] font-extrabold uppercase leading-[1.02] tracking-tight sm:text-5xl md:text-[2.9rem] lg:text-[3.4rem]">
             {profile.headline.map((line, i) => (
               <span key={i} className="block">
                 {line}
@@ -65,7 +65,7 @@ export function Hero() {
             </a>
           </div>
 
-          <dl className="hero-reveal mt-11 flex flex-wrap gap-x-9 gap-y-4">
+          <dl className="hero-reveal mt-11 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
             {heroStats.map((s) => (
               <div key={s.label}>
                 <dt className="font-mono text-[10px] uppercase tracking-wide text-muted-2">{s.label}</dt>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { schoolWear, contentGen, compass, settleFlow, aiToolkit } from '../data/content'
+import { schoolWear, contentGen, compass, settleFlow, aiToolkit, type CaseStudy } from '../data/content'
 import schoolWearCover from '../assets/covers/schoolwear.webp'
 import contentGenCover from '../assets/covers/contentgen.webp'
 import compassCover from '../assets/covers/compass.webp'
@@ -86,6 +86,9 @@ function ProjectCover({ src, alt }: { src: string; alt: string }) {
         decoding="async"
         className="block h-auto w-full"
       />
+      <figcaption className="border-t border-line bg-bg-raised px-4 py-2 text-right font-mono text-[10.5px] text-muted-2">
+        Illustration - not a screenshot of the running app
+      </figcaption>
     </figure>
   )
 }
@@ -165,6 +168,77 @@ function KeyAreas({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
+  )
+}
+
+function CaseStudyNotes({ study }: { study: CaseStudy }) {
+  const cols = [
+    { label: 'What I owned', body: study.role },
+    { label: 'Key decision & trade-off', body: study.decision },
+    { label: 'Failure handling & safety', body: study.safeguard },
+  ]
+
+  return (
+    <div className="mt-12 border border-line bg-bg-raised/60">
+      <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+        {cols.map((c) => (
+          <div key={c.label} className="p-5 md:p-6">
+            <p className="label mb-2.5" style={{ color: 'var(--color-accent)' }}>{c.label}</p>
+            <p className="text-[13.5px] leading-relaxed text-muted">{c.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="border-t border-line p-5 md:p-6">
+        <p className="label mb-3" style={{ color: 'var(--color-accent)' }}>Evidence</p>
+        <ul className="flex flex-wrap gap-2">
+          {study.evidence.map((e) => (
+            <li
+              key={e}
+              className="border px-2.5 py-1.5 font-mono text-[12px] text-ink"
+              style={{
+                borderColor: 'color-mix(in srgb, var(--color-accent) 35%, transparent)',
+                background: 'color-mix(in srgb, var(--color-accent) 6%, transparent)',
+              }}
+            >
+              {e}
+            </li>
+          ))}
+        </ul>
+        {study.evidenceNote && (
+          <p className="mt-3 text-[12.5px] leading-relaxed text-muted-2">{study.evidenceNote}</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function ProjectLinks({
+  links,
+  accent,
+}: {
+  links: { href?: string; label: string }[]
+  accent: string
+}) {
+  return (
+    <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+      {links
+        .filter((l) => l.href)
+        .map((l) => (
+          <a
+            key={l.label}
+            href={l.href}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor-hover
+            className="inline-flex items-center gap-1.5 font-mono text-[12.5px] text-ink underline-offset-4 transition-colors hover:underline"
+            onMouseEnter={(e) => (e.currentTarget.style.color = accent)}
+            onMouseLeave={(e) => (e.currentTarget.style.color = '')}
+          >
+            {l.label} <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        ))}
+    </div>
   )
 }
 
@@ -308,6 +382,8 @@ function SchoolWearScene() {
           />
         </SceneVisual>
       </div>
+
+      <CaseStudyNotes study={schoolWear.caseStudy} />
     </SceneShell>
   )
 }
@@ -500,25 +576,14 @@ function CompassScene() {
             <KeyAreas items={compass.keyAreas} />
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-6">
-            {[
+          <ProjectLinks
+            accent={accent}
+            links={[
               { href: compass.live, label: 'Live demo' },
-              { href: compass.github, label: 'View on GitHub' },
-            ].map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noreferrer"
-                data-cursor-hover
-                className="inline-flex items-center gap-1.5 font-mono text-[12.5px] text-ink transition-colors"
-                onMouseEnter={(e) => (e.currentTarget.style.color = accent)}
-                onMouseLeave={(e) => (e.currentTarget.style.color = '')}
-              >
-                {l.label} <ArrowUpRight size={13} />
-              </a>
-            ))}
-          </div>
+              { href: compass.github, label: 'Source on GitHub' },
+              { href: compass.docs, label: 'System design' },
+            ]}
+          />
         </div>
 
         <SceneVisual
@@ -562,6 +627,8 @@ function CompassScene() {
           </p>
         </SceneVisual>
       </div>
+
+      <CaseStudyNotes study={compass.caseStudy} />
     </SceneShell>
   )
 }
@@ -611,21 +678,13 @@ function SettleFlowScene() {
             <KeyAreas items={settleFlow.keyAreas} />
           </div>
 
-          <a
-            href={settleFlow.github}
-            target="_blank"
-            rel="noreferrer"
-            data-cursor-hover
-            className="mt-6 inline-flex items-center gap-1.5 font-mono text-[12.5px] text-ink transition-colors hover:opacity-80"
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.color = accent)
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.color = '')
-            }
-          >
-            View on GitHub <ArrowUpRight size={13} />
-          </a>
+          <ProjectLinks
+            accent={accent}
+            links={[
+              { href: settleFlow.github, label: 'Source on GitHub' },
+              { href: settleFlow.docs, label: settleFlow.docsLabel },
+            ]}
+          />
         </div>
 
         <SceneVisual accent={accent}>
@@ -684,6 +743,8 @@ function SettleFlowScene() {
           </p>
         </SceneVisual>
       </div>
+
+      <CaseStudyNotes study={settleFlow.caseStudy} />
     </SceneShell>
   )
 }
@@ -729,7 +790,7 @@ function AiToolkitScene() {
             </div>
 
             <div className="border border-dashed border-line-strong p-4">
-              <p className="label mb-2">Exploring</p>
+              <p className="label mb-2">Next on the roadmap</p>
 
               <ul className="space-y-1 text-[12.5px] text-muted">
                 {aiToolkit.exploring.map((t) => (
@@ -739,28 +800,17 @@ function AiToolkitScene() {
             </div>
           </div>
 
-          <a
-            href={aiToolkit.github}
-            target="_blank"
-            rel="noreferrer"
-            data-cursor-hover
-            className="mt-6 inline-flex items-center gap-1.5 font-mono text-[12.5px] text-ink transition-colors"
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.color = accent)
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.color = '')
-            }
-          >
-            View on GitHub <ArrowUpRight size={13} />
-          </a>
+          <ProjectLinks
+            accent={accent}
+            links={[{ href: aiToolkit.github, label: 'Source on GitHub' }]}
+          />
         </div>
 
         <SceneVisual
           accent={accent}
           caption={{
             left: 'NATURAL LANGUAGE TO SQL',
-            right: 'POSTGRESQL',
+            right: 'ILLUSTRATIVE EXAMPLE',
           }}
         >
           <p className="font-mono text-[11px] text-muted-2">
@@ -842,6 +892,8 @@ function AiToolkitScene() {
           </div>
         </SceneVisual>
       </div>
+
+      <CaseStudyNotes study={aiToolkit.caseStudy} />
     </SceneShell>
   )
 }

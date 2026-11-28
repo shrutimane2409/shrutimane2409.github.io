@@ -31,7 +31,7 @@ export function Experience() {
   return (
     <section id="experience" className="border-b border-line py-20 md:py-28">
       <div className="container-edge">
-        <SectionIntro label="03 / Career" title="Where I've worked and studied." />
+        <SectionIntro label="05 / Career" title="Where I've worked and studied." />
 
         <div className="relative mt-14 pl-8 md:pl-10" ref={railRef}>
           <div className="absolute left-0 top-1 h-[calc(100%-0.25rem)] w-px bg-line-strong" />

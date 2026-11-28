@@ -7,6 +7,7 @@ import { Hero } from './sections/Hero'
 import { AboutMe } from './sections/AboutMe'
 import { About } from './sections/About'
 import { Projects } from './sections/Projects'
+import { OpenSource } from './sections/OpenSource'
 import { Stack } from './sections/Stack'
 import { Experience } from './sections/Experience'
 import { Contact } from './sections/Contact'
@@ -25,6 +26,7 @@ function App() {
         <AboutMe />
         <About />
         <Projects />
+        <OpenSource />
         <Stack />
         <Experience />
         <Contact />

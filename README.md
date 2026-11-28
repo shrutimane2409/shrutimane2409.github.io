@@ -9,7 +9,7 @@ interaction shared across every diagram.
 
 - Every project's description, tech list and "key areas" are grounded in the resume and
   project details provided - nothing is invented.
-- SettleFlow's activity feed and AI Toolkit's query/result demo are **illustrative** -
+- SettleFlow's activity feed and QueryPilot's query/result demo are **illustrative** -
   clearly a rendering of how the real pipeline works, not live production data.
 - LinkedIn, GitHub and email in Contact are real.
 

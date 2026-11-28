@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // All factual claims here are grounded in the resume provided directly, or in
-// the project information given for SettleFlow / AI Toolkit / ContentGen,
+// the project information given for SettleFlow / QueryPilot / ContentGen,
 // and the Compass project README.
 // Nothing here is invented - dates, titles, technologies, metrics and
 // responsibilities all trace back to something stated. Where something
@@ -9,13 +9,13 @@
 
 export const profile = {
   name: 'Shruti Mane',
-  role: 'Software Engineer / Full-Stack Developer',
+  role: 'Software Engineer / Backend .NET · Distributed Systems · Applied AI',
   github: 'https://github.com/shrutimane2409',
   linkedin: 'https://www.linkedin.com/in/shrutimane9',
   email: 'shrutimane2409@gmail.com',
-  headline: ["Hi, I'm Shruti Mane,", 'Full-Stack', '.NET Developer.'],
+  headline: ['Backend engineer.', '.NET, distributed', 'systems & AI.'],
   tagline:
-    "I build backend systems and full-stack applications with .NET, then push further into distributed systems and AI. Most recently, I proved it under real load - cutting response times by up to 64% across a live eCommerce platform handling 400 concurrent users.",
+    "I'm Shruti - a software engineer with 3 years of production .NET experience. I build backend systems and APIs, and I'm taking that foundation into distributed systems and applied AI. At work, I load-tested an eCommerce platform to 400 concurrent users and cut response times by up to 64%.",
   comment: '// most of this runs on .NET. all of it runs on discipline.',
   quickTech: ['.NET', 'C#', 'ASP.NET Core', 'Angular', 'SQL Server', 'Azure'],
 }
@@ -23,10 +23,10 @@ export const profile = {
 // Headline numbers pulled straight from the resume - used as quick, scannable
 // proof points rather than buried in a paragraph.
 export const heroStats = [
-  { value: '3 yrs', label: 'Experience' },
-  { value: '-64%', label: 'Response time cut' },
-  { value: '400', label: 'Load tested to (users)' },
-  { value: '37K+', label: 'Assets managed' },
+  { value: '3 yrs', label: 'Production .NET' },
+  { value: '-64%', label: 'Max response-time cut' },
+  { value: '400', label: 'Users load-tested' },
+  { value: '2', label: 'Upstream PRs merged' },
 ]
 
 // -------------------------- About me / photo ------------------------------
@@ -143,6 +143,16 @@ export const certifications = [
 
 // -------------------------- Professional Work -----------------------------
 
+// Short engineering case-study notes shown under a project: what I owned, the
+// key decision, how failure or safety is handled, and the evidence behind it.
+export interface CaseStudy {
+  role: string
+  decision: string
+  safeguard: string
+  evidence: string[]
+  evidenceNote?: string
+}
+
 export const schoolWear = {
   id: 'schoolwear',
   number: '01',
@@ -161,6 +171,13 @@ export const schoolWear = {
     'Elasticsearch-backed product search, and Azure Blob Storage for product assets',
     'Load-tested to 400 concurrent users, cutting response times by up to 64%',
   ],
+  caseStudy: {
+    role: 'Software Engineer at Amla Commerce: backend APIs, ERP integrations, search, and the performance work end to end.',
+    decision: 'Measure before optimising: JMeter load tests across the Webstore, API Gateway and downstream services located the bottlenecks before any code changed.',
+    safeguard: 'Scalability was validated under load rather than assumed - throughput, response-time percentiles and failures analysed per workflow.',
+    evidence: ['PLP -38%', 'PDP -53%', 'Login / Cart -44%', 'Checkout -50%', 'Place Order -64%', '~0.01% error rate'],
+    evidenceNote: 'Response time before vs after optimisation, measured with JMeter at 400 concurrent users and roughly 80K requests.',
+  } satisfies CaseStudy,
 }
 
 export const contentGen = {
@@ -204,6 +221,14 @@ export const compass = {
     'Resilience built in: circuit breaker, Groq to Gemini fallback, rate limits and graceful degradation',
     'Deployed on free tiers (Vercel, Render, Neon) with CI, nightly golden-profile checks and uptime monitoring',
   ],
+  docs: 'https://github.com/shrutimane2409/compass/blob/main/docs/system-design.md',
+  caseStudy: {
+    role: 'Solo project: designed and built end to end - .NET API, Python AI service, React frontend, data curation and deployment.',
+    decision: 'Deterministic code decides facts; AI only interprets, ranks by fit and explains. The trade-off is a stricter, smaller scope in exchange for answers a student can trust.',
+    safeguard: 'Never falsely green: unpublished requirements show "Check requirements". Chat links are checked against retrieved sources, the agent is capped at 4 read-only tool calls, and if every LLM is down the shortlist and costs still work.',
+    evidence: ['hit@6 = 1.00', 'MRR = 0.84', 'Nightly golden-profile checks', 'xUnit + pytest + Vitest in CI'],
+    evidenceNote: 'Retrieval scores from the project evaluation over 12 real student questions.',
+  } satisfies CaseStudy,
   split: [
     { code: 'Eligibility', ai: 'Understanding interests and goals' },
     { code: 'Total cost and budget fit', ai: 'Course-fit scoring (embeddings)' },
@@ -218,18 +243,28 @@ export const settleFlow = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'SettleFlow',
-  category: 'Independent / Distributed Payment Platform',
-  github: 'https://github.com/shrutimane2409',
+  category: 'Independent / Distributed Payment Simulation',
+  github: 'https://github.com/shrutimane2409/SettleFlow',
+  docs: 'https://github.com/shrutimane2409/SettleFlow/blob/main/docs/performance.md',
+  docsLabel: 'Performance notes',
   positioning: 'Watching a payment move through risk, fraud and settlement in real time.',
   description:
-    'An event-driven payment platform with independent Fraud, Settlement and Notification services using Kafka/Redpanda for asynchronous processing - built on .NET, ASP.NET Core and PostgreSQL.',
-  tech: ['C#', '.NET', 'ASP.NET Core', 'PostgreSQL', 'Kafka / Redpanda', 'Docker', 'Kubernetes', 'OpenTelemetry', 'Prometheus', 'Grafana'],
+    'A payment-processing simulation: payments flow from an ASP.NET Core API through Kafka/Redpanda to independent Fraud, Settlement and Notification services, with a double-entry ledger, payouts and reconciliation - built on .NET 10 and PostgreSQL. The acquirer is simulated; no real money moves.',
+  tech: ['C#', '.NET 10', 'ASP.NET Core', 'PostgreSQL', 'Kafka / Redpanda', 'React', 'Docker', 'Kubernetes / Helm', 'OpenTelemetry', 'Prometheus', 'Grafana'],
   keyAreas: [
-    'Event-driven architecture with independent Fraud, Settlement and Notification services',
-    'Transactional outbox pattern, so an event can never go missing mid-write',
-    'Idempotent consumers - each topic gets its own consumer-group ID to avoid duplicate processing',
-    'Instrumented with OpenTelemetry, Prometheus, Grafana and structured logging',
+    'Transactional outbox and per-consumer inbox: at-least-once delivery with exactly-once business effects',
+    'Idempotency keys on create and refund, race-safe under concurrent retries',
+    'Retries, a per-merchant circuit breaker and a replayable dead-letter queue',
+    'Double-entry ledger whose balance is enforced by Postgres at commit, plus payouts and three-way reconciliation',
+    'One distributed trace per payment, SLO alerts, and unit, end-to-end, chaos, browser and load tests',
   ],
+  caseStudy: {
+    role: 'Solo project: designed and built end to end - API, workers, ledger, React dashboard, Helm charts and test suites.',
+    decision: 'Every step is an independent service connected only by Kafka events, made safe with a transactional outbox and inbox. The trade-off is extra tables and a publisher in every service - handled with a retention job and FOR UPDATE SKIP LOCKED.',
+    safeguard: 'The first load test passed every API threshold but the pipeline fell behind and dead-lettered 38 healthy payments. Fixed with one ordered lane per partition (3 to 12 partitions) and a circuit breaker that pauses instead of burning retries.',
+    evidence: ['50 payments/s for 60 s', 'API p95 3.6 ms', 'Time-to-settle p95 1.75 s', '0 errors / 3,001', 'Max consumer lag 1'],
+    evidenceNote: 'Local k6 run on one laptop: full docker compose stack (14 containers), one replica each, simulated acquirer with 10% random timeouts.',
+  } satisfies CaseStudy,
   pipeline: [
     { id: 'initiated', label: 'Payment Initiated', status: 'payment.initiated' },
     { id: 'risk', label: 'Risk Evaluation', status: 'evaluating risk...' },
@@ -238,7 +273,7 @@ export const settleFlow = {
     { id: 'settlement', label: 'Settlement', status: 'settlement.completed' },
     { id: 'notification', label: 'Notification', status: 'notification.sent' },
   ],
-  illustrativeNote: 'Illustrative activity feed - a rendering of the real event flow, not live production traffic.',
+  illustrativeNote: 'Illustrative animation of the event flow - not live system activity.',
 }
 
 export const aiToolkit = {
@@ -246,24 +281,32 @@ export const aiToolkit = {
   number: '05',
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
-  name: 'AI Toolkit / QueryPilot',
-  category: 'Independent / GenAI + Backend',
-  github: 'https://github.com/shrutimane2409',
+  name: 'QueryPilot',
+  category: 'Independent / GenAI + Backend - MVP',
+  github: 'https://github.com/shrutimane2409/AI-Toolkit',
   positioning: 'Natural language in. Validated, read-only SQL out.',
   description:
-    'A full-stack GenAI assistant that converts natural-language questions into SQL and executes approved read-only queries against PostgreSQL - built on .NET, ASP.NET Core, Clean Architecture and a React/TypeScript interface.',
-  tech: ['C#', '.NET', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript', 'OpenAI / Ollama', 'Docker'],
+    'An MVP natural-language-to-SQL assistant for PostgreSQL: every AI-generated statement must pass a deterministic safety gate, then runs in a read-only transaction - built on .NET 8, ASP.NET Core, Clean Architecture and a React/TypeScript interface.',
+  tech: ['C#', '.NET 8', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript', 'Ollama / OpenAI / Groq / Gemini', 'Docker'],
   keyAreas: [
-    'LLM-powered SQL generation from a provider-agnostic setup (OpenAI or local Ollama)',
-    'Deterministic SQL validation before anything runs, plus read-only enforcement',
-    'Clean Architecture, REST APIs, automated testing and containerized deployment',
-    'React / TypeScript interface for the interactive query workflow',
+    'Provider-agnostic SQL generation - local Ollama (Llama 3.2), OpenAI, Groq or Gemini, switched by one config value',
+    'Deterministic, unit-tested SqlSafetyValidator in front of execution, plus READ ONLY transactions as a second defence',
+    'Explanations of existing queries and plain-English diagnosis of PostgreSQL errors',
+    'Clean Architecture, xUnit unit and integration tests, Docker Compose and GitHub Actions CI',
   ],
-  usedInProject: ['OpenAI / Ollama for query generation', 'Natural language to SQL', 'Deterministic SQL validation before execution', 'Clean Architecture, automated tests, containerized deployment (Docker)'],
-  exploring: ['RAG / retrieval', 'Llama 3.2 and other local models', 'Broader agentic workflows'],
+  caseStudy: {
+    role: 'Solo project: designed and built the API, validator, provider integrations and React interface.',
+    decision: 'Never trust AI-generated SQL to run unsupervised. Two independent layers - a deterministic validator, then read-only execution - so a validator bug still cannot write.',
+    safeguard: '"Delete all customers" is blocked with a reason and nothing reaches the database.',
+    evidence: ['Validator unit tests', 'PostgreSQL integration tests', 'CI on every push'],
+    evidenceNote: 'Current scope is the safe-execution MVP. Next on the roadmap: conversation memory across turns, auth, per-user rate limiting and query history.',
+  } satisfies CaseStudy,
+  usedInProject: ['Natural language to SQL', 'Deterministic SQL validation before execution', 'Read-only transactions', 'Query explanation and error diagnosis'],
+  exploring: ['Conversation memory across turns', 'Auth and per-user rate limiting', 'Query history'],
   demoQuestion: 'Show me customers from Dublin',
   demoSql: 'SELECT * FROM customers\nWHERE city = \'Dublin\';',
   demoChecks: ['SELECT statement', 'Read-only', 'Allowed table'],
+  demoNote: 'Illustrative example of the flow, not a live query.',
   demoResult: [
     { id: 1, name: 'Acme Ltd', city: 'Dublin', created_at: '2024-01-15' },
     { id: 2, name: 'Global Co', city: 'Dublin', created_at: '2024-02-20' },
@@ -271,16 +314,50 @@ export const aiToolkit = {
   ],
 }
 
+// -------------------------- Open source ------------------------------------
+
+export const openSource = [
+  {
+    id: 'pulsar',
+    project: 'Apache Pulsar',
+    pr: '#27715',
+    url: 'https://github.com/apache/pulsar/pull/27715',
+    title: 'Pass consumerName from consumerProperties to subscribe() in the Python function runtime',
+    summary: 'A consumer name set through consumerProperties was not reaching subscribe() in Python Functions; the runtime now passes it through.',
+    merged: 'Merged Nov 2026',
+    lang: 'Python',
+  },
+  {
+    id: 'otel',
+    project: 'OpenTelemetry Python',
+    pr: '#5956',
+    url: 'https://github.com/open-telemetry/opentelemetry-python/pull/5956',
+    title: 'Fix ReadableSpan.attributes type hint',
+    summary: 'Corrected the type annotation of ReadableSpan.attributes, which never returns None, so type checkers stop flagging valid code.',
+    merged: 'Merged Nov 2026',
+    lang: 'Python',
+  },
+]
+
 // -------------------------- Technical stack (connected layers) ---------------
 
-export const stackLayers = [
-  { id: 'frontend', label: 'Frontend', items: ['React', 'Angular', 'TypeScript', 'HTML5 / CSS3'] },
-  { id: 'backend', label: 'Backend', items: ['C#', '.NET', 'ASP.NET Core', 'REST APIs', 'Entity Framework Core'] },
-  { id: 'data', label: 'Data', items: ['SQL Server', 'PostgreSQL', 'MySQL', 'Elasticsearch'] },
-  { id: 'distributed', label: 'Distributed Systems', items: ['Apache Kafka', 'Redpanda', 'Docker', 'Kubernetes'] },
-  { id: 'ai', label: 'AI', items: ['OpenAI API', 'LangChain / LangGraph', 'RAG + pgvector', 'Ollama', 'Llama 3.2', 'LLM Integration'] },
-  { id: 'cloud', label: 'Cloud / DevOps', items: ['Microsoft Azure', 'Azure DevOps', 'Azure Blob Storage', 'Git', 'GitHub Actions'] },
-  { id: 'observability', label: 'Observability', items: ['OpenTelemetry', 'Prometheus', 'Grafana', 'JMeter / Load Testing'] },
+// 'work' = used in professional roles, 'project' = used in independent projects
+export type SkillUse = 'work' | 'project'
+export interface Skill { name: string; use?: SkillUse }
+
+export const skillUseLabels: Record<SkillUse, string> = {
+  work: 'Used at work',
+  project: 'Used in projects',
+}
+
+export const stackLayers: { id: string; label: string; items: Skill[] }[] = [
+  { id: 'frontend', label: 'Frontend', items: [{ name: 'Angular', use: 'work' }, { name: 'TypeScript', use: 'work' }, { name: 'HTML5 / CSS3', use: 'work' }, { name: 'React', use: 'project' }] },
+  { id: 'backend', label: 'Backend', items: [{ name: 'C#', use: 'work' }, { name: '.NET', use: 'work' }, { name: 'ASP.NET Core', use: 'work' }, { name: 'REST APIs', use: 'work' }, { name: 'Entity Framework Core', use: 'work' }, { name: 'Python / FastAPI', use: 'project' }] },
+  { id: 'data', label: 'Data', items: [{ name: 'SQL Server', use: 'work' }, { name: 'Elasticsearch', use: 'work' }, { name: 'PostgreSQL', use: 'project' }, { name: 'MySQL' }] },
+  { id: 'distributed', label: 'Distributed Systems', items: [{ name: 'Apache Kafka', use: 'project' }, { name: 'Redpanda', use: 'project' }, { name: 'Docker', use: 'project' }, { name: 'Kubernetes', use: 'project' }] },
+  { id: 'ai', label: 'AI', items: [{ name: 'OpenAI API', use: 'work' }, { name: 'LLM Integration', use: 'work' }, { name: 'LangChain / LangGraph', use: 'project' }, { name: 'RAG + pgvector', use: 'project' }, { name: 'Ollama', use: 'project' }, { name: 'Llama 3.2', use: 'project' }] },
+  { id: 'cloud', label: 'Cloud / DevOps', items: [{ name: 'Microsoft Azure', use: 'work' }, { name: 'Azure DevOps', use: 'work' }, { name: 'Azure Blob Storage', use: 'work' }, { name: 'Git', use: 'work' }, { name: 'GitHub Actions', use: 'project' }] },
+  { id: 'observability', label: 'Observability', items: [{ name: 'JMeter / Load Testing', use: 'work' }, { name: 'OpenTelemetry', use: 'project' }, { name: 'Prometheus', use: 'project' }, { name: 'Grafana', use: 'project' }] },
 ]
 
 // which projects use which stack layer - powers the hover-to-highlight interaction
@@ -299,7 +376,7 @@ export const stackToProjects: Record<string, string[]> = {
 export const contact = {
   heading: "Let's build something.",
   body:
-    "I'm looking for backend or full-stack roles where I can build on my .NET background while growing into distributed systems and AI. Happy to talk about any of the projects above, or just chat about .NET and system design.",
+    "I'm looking for backend or full-stack roles where I can build on my .NET background while growing into distributed systems and AI. Happy to talk about any of the projects or open-source work above, or just chat about .NET and system design.",
   github: 'https://github.com/shrutimane2409',
   linkedin: 'https://www.linkedin.com/in/shrutimane9',
   email: 'shrutimane2409@gmail.com',
@@ -307,6 +384,7 @@ export const contact = {
 
 export const nav = [
   { id: 'work', label: 'Work' },
+  { id: 'opensource', label: 'Open source' },
   { id: 'experience', label: 'Experience' },
   { id: 'stack', label: 'Stack' },
   { id: 'about', label: 'About' },
