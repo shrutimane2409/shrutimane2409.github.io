@@ -153,12 +153,24 @@ export interface CaseStudy {
   evidenceNote?: string
 }
 
+export interface ProjectLink { label: string; href: string; primary?: boolean }
+
 export const schoolWear = {
   id: 'schoolwear',
   number: '01',
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'School Wear eCommerce Platform',
+  kind: 'Professional · eCommerce at scale',
+  summary: 'A B2B/B2C eCommerce platform on Znode for global school-wear operations - catalog, inventory, pricing, orders and admin workflows.',
+  highlights: [
+    'Built backend APIs, ERP integrations and Elasticsearch product search.',
+    'Measured first: JMeter load tests located bottlenecks before any code changed.',
+    'Up to 64% faster at 400 concurrent users (~80K requests), ~0.01% errors.',
+  ],
+  techShort: ['.NET Core', 'ASP.NET MVC', 'Znode', 'SQL Server', 'Elasticsearch', 'Azure'],
+  links: [] as ProjectLink[],
+  privateNote: 'Client work - private codebase',
   category: 'Professional / Enterprise eCommerce',
   positioning: 'Enterprise commerce, running at scale across a global catalog.',
   description:
@@ -186,6 +198,16 @@ export const contentGen = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'ContentGen',
+  kind: 'Professional · Generative AI',
+  summary: 'A full-stack generative AI app that turns a prompt into publish-ready content and suggestions through OpenAI-powered LLMs.',
+  highlights: [
+    'Built ASP.NET Core REST APIs orchestrating requests to OpenAI LLMs.',
+    'Input validation and structured error handling around every LLM call.',
+    'Delivered components and endpoints ~25% faster with GitHub Copilot.',
+  ],
+  techShort: ['ASP.NET Core', 'Angular', 'TypeScript', 'OpenAI API'],
+  links: [] as ProjectLink[],
+  privateNote: 'Work project - private codebase',
   category: 'Professional / Generative AI',
   positioning: 'Turning a prompt into production-ready content.',
   description:
@@ -207,10 +229,22 @@ export const compass = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'Compass',
+  kind: 'AI agents · RAG',
+  summary: "A .NET and Python counsellor for Indian students comparing master's programmes in Ireland, with every eligibility result, cost and answer explained.",
+  highlights: [
+    '.NET decides eligibility and total cost; AI handles fit and explanations.',
+    'Retrieval scored hit@6 1.00 and MRR 0.84 across 12 evaluation questions.',
+    'Four-call, read-only agent; shortlist and costs still work if AI is unavailable.',
+  ],
+  techShort: ['.NET 10', 'ASP.NET Core', 'Python', 'LangGraph', 'PostgreSQL + pgvector', 'React'],
+  links: [
+    { label: 'Live demo', href: 'https://compass-tau-three.vercel.app', primary: true },
+    { label: 'Source', href: 'https://github.com/shrutimane2409/compass' },
+  ] as ProjectLink[],
   category: 'Independent / AI Agents + RAG',
   github: 'https://github.com/shrutimane2409/compass',
   live: 'https://compass-tau-three.vercel.app',
-  positioning: "Choosing a master's abroad, with every number sourced and explained.",
+  positioning: 'Study-abroad recommendations grounded in official university data.',
   description:
     "An independent counsellor for Indian students choosing a master's in Ireland. It ranks courses by eligibility, real total cost and fit, explains every result, and links every fact to the official page it came from - built on .NET, Python, LangGraph and PostgreSQL + pgvector.",
   tech: ['C#', '.NET 10', 'ASP.NET Core', 'Python', 'FastAPI', 'LangGraph', 'LangChain', 'PostgreSQL + pgvector', 'React', 'TypeScript', 'OpenTelemetry'],
@@ -243,11 +277,23 @@ export const settleFlow = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'SettleFlow',
+  kind: 'Distributed systems · Payments',
+  summary: 'A .NET 10 and Kafka-compatible platform that demonstrates payment, fraud, settlement, ledger and reconciliation workflows. The acquirer is simulated; no real money moves.',
+  highlights: [
+    'Transactional outbox/inbox and idempotent processing across services.',
+    'Double-entry ledger, payouts, retries, circuit breaker and replayable DLQ.',
+    'Local k6 run: 50 payments/s, API p95 3.6 ms, zero errors in 3,001 requests.',
+  ],
+  techShort: ['.NET 10', 'ASP.NET Core', 'Kafka / Redpanda', 'PostgreSQL', 'Kubernetes', 'OpenTelemetry'],
+  links: [
+    { label: 'Performance', href: 'https://github.com/shrutimane2409/SettleFlow/blob/main/docs/performance.md', primary: true },
+    { label: 'Source', href: 'https://github.com/shrutimane2409/SettleFlow' },
+  ] as ProjectLink[],
   category: 'Independent / Distributed Payment Simulation',
   github: 'https://github.com/shrutimane2409/SettleFlow',
   docs: 'https://github.com/shrutimane2409/SettleFlow/blob/main/docs/performance.md',
   docsLabel: 'Performance notes',
-  positioning: 'Watching a payment move through risk, fraud and settlement in real time.',
+  positioning: 'A payment-processing simulation built around reliable event flows.',
   description:
     'A payment-processing simulation: payments flow from an ASP.NET Core API through Kafka/Redpanda to independent Fraud, Settlement and Notification services, with a double-entry ledger, payouts and reconciliation - built on .NET 10 and PostgreSQL. The acquirer is simulated; no real money moves.',
   tech: ['C#', '.NET 10', 'ASP.NET Core', 'PostgreSQL', 'Kafka / Redpanda', 'React', 'Docker', 'Kubernetes / Helm', 'OpenTelemetry', 'Prometheus', 'Grafana'],
@@ -282,6 +328,17 @@ export const aiToolkit = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'QueryPilot',
+  kind: 'GenAI · Backend · MVP',
+  summary: 'An MVP assistant that turns plain-English questions into SQL for PostgreSQL - and refuses to run anything that fails its safety checks.',
+  highlights: [
+    'Deterministic SqlSafetyValidator gates every AI-generated statement.',
+    'READ ONLY transactions as a second, independent defence.',
+    'Ollama, OpenAI, Groq or Gemini - switched by one config value.',
+  ],
+  techShort: ['.NET 8', 'ASP.NET Core', 'PostgreSQL', 'React', 'Ollama / Groq / Gemini', 'Docker'],
+  links: [
+    { label: 'Source', href: 'https://github.com/shrutimane2409/AI-Toolkit', primary: true },
+  ] as ProjectLink[],
   category: 'Independent / GenAI + Backend - MVP',
   github: 'https://github.com/shrutimane2409/AI-Toolkit',
   positioning: 'Natural language in. Validated, read-only SQL out.',
