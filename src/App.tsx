@@ -5,7 +5,6 @@ import { BackgroundFX } from './components/BackgroundFX'
 import { Nav } from './components/Nav'
 import { Hero } from './sections/Hero'
 import { AboutMe } from './sections/AboutMe'
-import { About } from './sections/About'
 import { Projects } from './sections/Projects'
 import { OpenSource } from './sections/OpenSource'
 import { Stack } from './sections/Stack'
@@ -24,7 +23,6 @@ function App() {
       <main>
         <Hero />
         <AboutMe />
-        <About />
         <Projects />
         <OpenSource />
         <Stack />

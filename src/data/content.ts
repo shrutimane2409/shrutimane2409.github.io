@@ -40,31 +40,6 @@ export const aboutMe = {
     "I started my career building web applications with .NET, APIs, databases and Angular - first at Capgemini, then leading backend and performance work on an eCommerce platform at Amla Commerce. Along the way I got curious about what happens beyond a single application: how services talk to each other, how things get handled when they go wrong, and more recently, how AI fits into all of this. That curiosity is a big part of why I'm doing an MSc in Computer Science in Dublin now - building on the professional foundation rather than starting over.",
 }
 
-// -------------------------- How I build ---------------------------------
-
-export const principles = [
-  {
-    id: 'backend',
-    title: 'Build the foundation first',
-    body: 'Most of my professional experience is backend work - APIs, business logic and database design, and making sure services talk to each other cleanly.',
-  },
-  {
-    id: 'performance',
-    title: 'Measure, not guess',
-    body: "When something's slow, I'd rather load-test it and look at the numbers than assume. That approach took response times on a production eCommerce platform down by as much as 64% across key workflows.",
-  },
-  {
-    id: 'observe',
-    title: 'Make systems observable',
-    body: "Logs, metrics and health checks, so a system can be understood while it's running - not just guessed at after something breaks.",
-  },
-  {
-    id: 'ai',
-    title: 'Use AI with engineering discipline',
-    body: 'LLMs are useful when they sit behind validation, not in place of it - generated SQL gets checked before it runs, not trusted blindly.',
-  },
-]
-
 // -------------------------- Experience (resume) --------------------------------
 
 export interface ExperienceRole {
@@ -89,7 +64,7 @@ export const experience: ExperienceRole[] = [
     location: 'Pune, India',
     focus: 'Backend performance & eCommerce',
     summary:
-      'Built and optimized backend services and REST APIs for an enterprise eCommerce platform - and led a load-testing effort that cut response times by up to 64%.',
+      'Built and optimized backend services and REST APIs for an enterprise eCommerce platform, and led its load-testing and performance work - results are in the School Wear project card.',
     whatIWorkedOn: ['Backend APIs', 'Performance optimization', 'ERP integrations', 'Azure Blob Storage', 'Elasticsearch search', 'Load testing (JMeter)'],
     details: [
       'Developed and enhanced C#/.NET and ASP.NET Core backend services, REST APIs and eCommerce workflows across catalog, product, cart, checkout, pricing, inventory and order management.',
@@ -407,14 +382,57 @@ export const skillUseLabels: Record<SkillUse, string> = {
   project: 'Used in projects',
 }
 
-export const stackLayers: { id: string; label: string; items: Skill[] }[] = [
-  { id: 'frontend', label: 'Frontend', items: [{ name: 'Angular', use: 'work' }, { name: 'TypeScript', use: 'work' }, { name: 'HTML5 / CSS3', use: 'work' }, { name: 'React', use: 'project' }] },
-  { id: 'backend', label: 'Backend', items: [{ name: 'C#', use: 'work' }, { name: '.NET', use: 'work' }, { name: 'ASP.NET Core', use: 'work' }, { name: 'REST APIs', use: 'work' }, { name: 'Entity Framework Core', use: 'work' }, { name: 'Python / FastAPI', use: 'project' }] },
-  { id: 'data', label: 'Data', items: [{ name: 'SQL Server', use: 'work' }, { name: 'Elasticsearch', use: 'work' }, { name: 'PostgreSQL', use: 'project' }, { name: 'MySQL' }] },
-  { id: 'distributed', label: 'Distributed Systems', items: [{ name: 'Apache Kafka', use: 'project' }, { name: 'Redpanda', use: 'project' }, { name: 'Docker', use: 'project' }, { name: 'Kubernetes', use: 'project' }] },
-  { id: 'ai', label: 'AI', items: [{ name: 'OpenAI API', use: 'work' }, { name: 'LLM Integration', use: 'work' }, { name: 'LangChain / LangGraph', use: 'project' }, { name: 'RAG + pgvector', use: 'project' }, { name: 'Ollama', use: 'project' }, { name: 'Llama 3.2', use: 'project' }] },
-  { id: 'cloud', label: 'Cloud / DevOps', items: [{ name: 'Microsoft Azure', use: 'work' }, { name: 'Azure DevOps', use: 'work' }, { name: 'Azure Blob Storage', use: 'work' }, { name: 'Git', use: 'work' }, { name: 'GitHub Actions', use: 'project' }] },
-  { id: 'observability', label: 'Observability', items: [{ name: 'JMeter / Load Testing', use: 'work' }, { name: 'OpenTelemetry', use: 'project' }, { name: 'Prometheus', use: 'project' }, { name: 'Grafana', use: 'project' }] },
+// Stack in practice: each lane connects a principle, the proof behind it,
+// and the chain of technologies that delivered it.
+export const stackLanes = [
+  {
+    id: 'backend',
+    title: 'Production backend',
+    use: 'Used at work',
+    principle: 'Measure before tuning.',
+    body: 'JMeter tests exposed the bottlenecks before any backend change was made.',
+    proof: 'School Wear · Amla Commerce',
+    proofHref: '#project-schoolwear',
+    chain: ['C# / .NET', 'ASP.NET Core APIs', 'SQL Server · Elasticsearch', 'Azure'],
+  },
+  {
+    id: 'distributed',
+    title: 'Distributed systems',
+    use: 'Built in projects',
+    principle: 'Plan for failure.',
+    body: 'Outbox, idempotency, retries and replay make payment events recoverable.',
+    proof: 'SettleFlow · .NET + Kafka',
+    proofHref: '#project-settleflow',
+    chain: ['.NET 10', 'Kafka · Redpanda', 'PostgreSQL', 'Docker · Kubernetes', 'OpenTelemetry'],
+  },
+  {
+    id: 'ai',
+    title: 'Applied AI',
+    use: 'Work + projects',
+    principle: 'Keep facts deterministic.',
+    body: 'Code decides eligibility and cost; AI explains fit without changing the facts.',
+    proof: 'Compass · .NET + RAG',
+    proofHref: '#project-compass',
+    chain: ['OpenAI APIs', 'Python · FastAPI', 'RAG · pgvector', 'LangGraph · Ollama'],
+  },
+]
+
+// Everything else in the toolbox, marked by where it was used.
+export const toolbox: Skill[] = [
+  { name: 'Angular', use: 'work' },
+  { name: 'TypeScript', use: 'work' },
+  { name: 'HTML5 / CSS3', use: 'work' },
+  { name: 'Entity Framework Core', use: 'work' },
+  { name: 'MySQL', use: 'work' },
+  { name: 'Azure DevOps', use: 'work' },
+  { name: 'Azure Blob Storage', use: 'work' },
+  { name: 'Git', use: 'work' },
+  { name: 'JMeter', use: 'work' },
+  { name: 'React', use: 'project' },
+  { name: 'GitHub Actions', use: 'project' },
+  { name: 'Prometheus', use: 'project' },
+  { name: 'Grafana', use: 'project' },
+  { name: 'Llama 3.2', use: 'project' },
 ]
 
 // which projects use which stack layer - powers the hover-to-highlight interaction

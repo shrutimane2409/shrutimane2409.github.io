@@ -118,8 +118,9 @@ function ProjectCard({
 
   return (
     <article
+      id={`project-${project.id}`}
       aria-labelledby={titleId}
-      className="rounded-[14px] border border-line bg-bg-raised/70 p-5 backdrop-blur-[2px] transition-colors duration-300 hover:border-line-strong sm:p-7 lg:p-9"
+      className="scroll-mt-24 rounded-[14px] border border-line bg-bg-raised/70 p-5 backdrop-blur-[2px] transition-colors duration-300 hover:border-line-strong sm:p-7 lg:p-9"
     >
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-[300px_1fr] lg:gap-9">
         {/* cover thumbnail */}
