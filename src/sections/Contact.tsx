@@ -16,7 +16,7 @@ export function Contact() {
           <a
             href={`mailto:${contact.email}`}
             data-cursor-hover
-            className="inline-flex items-center gap-2 bg-accent px-6 py-3.5 font-mono text-[12.5px] text-[#100b03] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-accent-bright"
+            className="inline-flex items-center gap-2 bg-accent px-6 py-3.5 font-mono text-[12.5px] text-on-accent transition-transform duration-200 hover:-translate-y-0.5 hover:bg-accent-bright"
           >
             {contact.email}
           </a>

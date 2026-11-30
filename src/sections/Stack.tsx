@@ -10,7 +10,7 @@ export function Stack() {
         <p className="mt-6 flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] text-muted">
           <span
             className="h-2 w-2 rounded-full"
-            style={{ background: '#6EE7B7', boxShadow: '0 0 10px rgba(110,231,183,0.7)' }}
+            style={{ background: 'var(--tone-green)', boxShadow: '0 0 10px color-mix(in srgb, var(--tone-green) 70%, transparent)' }}
             aria-hidden="true"
           />
           Used at work · built in projects

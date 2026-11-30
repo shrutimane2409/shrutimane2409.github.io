@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { nav, profile } from '../data/content'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { GithubMark } from './icons'
+import { ThemeToggle } from './ThemeToggle'
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -68,6 +69,7 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <a
             href={profile.github}
             target="_blank"

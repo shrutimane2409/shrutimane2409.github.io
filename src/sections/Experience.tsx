@@ -2,8 +2,8 @@ import { useState, type ReactNode } from 'react'
 import { experience, education, certifications, type ExperienceRole } from '../data/content'
 import { SectionIntro } from './About'
 
-const CYAN = '#5DE7FF'
-const VIOLET = '#A78BFA'
+const CYAN = 'var(--tone-cyan)'
+const VIOLET = 'var(--tone-violet)'
 
 export function Experience() {
   return (
@@ -28,7 +28,7 @@ export function Experience() {
             <li key={e.school} className="relative">
               <Dot tone={VIOLET} />
               <EntryHead title={e.title} when={e.when} />
-              <p className="mt-2 text-[15px]" style={{ color: '#C4B5FD' }}>
+              <p className="mt-2 text-[15px]" style={{ color: 'var(--tone-violet-soft)' }}>
                 {e.sub}
               </p>
               {e.coursework && (
@@ -37,7 +37,7 @@ export function Experience() {
                     <li
                       key={c}
                       className="rounded-[6px] border px-3 py-1.5 text-[13px] text-ink/90"
-                      style={{ borderColor: 'color-mix(in srgb, #A78BFA 35%, transparent)' }}
+                      style={{ borderColor: 'color-mix(in srgb, var(--tone-violet) 35%, transparent)' }}
                     >
                       {c}
                     </li>

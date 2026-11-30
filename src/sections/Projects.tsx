@@ -17,6 +17,11 @@ import contentGenCover from '../assets/covers/contentgen.webp'
 import compassCover from '../assets/covers/compass.webp'
 import settleFlowCover from '../assets/covers/settleflow.webp'
 import aiToolkitCover from '../assets/covers/querypilot.webp'
+import schoolWearCoverLight from '../assets/covers/light/schoolwear.webp'
+import contentGenCoverLight from '../assets/covers/light/contentgen.webp'
+import compassCoverLight from '../assets/covers/light/compass.webp'
+import settleFlowCoverLight from '../assets/covers/light/settleflow.webp'
+import aiToolkitCoverLight from '../assets/covers/light/querypilot.webp'
 
 const ACCENT = 'var(--color-accent)'
 
@@ -48,12 +53,14 @@ export function Projects() {
             <ProjectCard
               project={schoolWear}
               cover={schoolWearCover}
+              coverLight={schoolWearCoverLight}
               coverAlt="School Wear eCommerce platform illustration"
               visual={<SchoolWearVisual />}
             />
             <ProjectCard
               project={contentGen}
               cover={contentGenCover}
+              coverLight={contentGenCoverLight}
               coverAlt="ContentGen generative AI illustration"
               visual={<ContentGenVisual />}
             />
@@ -72,18 +79,21 @@ export function Projects() {
             <ProjectCard
               project={compass}
               cover={compassCover}
+              coverLight={compassCoverLight}
               coverAlt="Compass study-abroad counsellor illustration"
               visual={<CompassVisual />}
             />
             <ProjectCard
               project={settleFlow}
               cover={settleFlowCover}
+              coverLight={settleFlowCoverLight}
               coverAlt="SettleFlow event-driven payment illustration"
               visual={<SettleFlowVisual />}
             />
             <ProjectCard
               project={aiToolkit}
               cover={aiToolkitCover}
+              coverLight={aiToolkitCoverLight}
               coverAlt="QueryPilot natural language to SQL illustration"
               visual={<QueryPilotVisual />}
               extra={<QueryPilotRoadmap />}
@@ -102,12 +112,14 @@ export function Projects() {
 function ProjectCard({
   project,
   cover,
+  coverLight,
   coverAlt,
   visual,
   extra,
 }: {
   project: CardProject
   cover: string
+  coverLight: string
   coverAlt: string
   visual: ReactNode
   extra?: ReactNode
@@ -125,6 +137,7 @@ function ProjectCard({
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-[300px_1fr] lg:gap-9">
         {/* cover thumbnail */}
         <figure className="overflow-hidden rounded-[10px] border border-line lg:self-start">
+          {/* one cover per theme; CSS hides the other, and lazy-loading skips the hidden one */}
           <img
             src={cover}
             alt={coverAlt}
@@ -132,7 +145,16 @@ function ProjectCard({
             height={1013}
             loading="lazy"
             decoding="async"
-            className="block h-auto w-full"
+            className="dark-only block h-auto w-full"
+          />
+          <img
+            src={coverLight}
+            alt={coverAlt}
+            width={1800}
+            height={1013}
+            loading="lazy"
+            decoding="async"
+            className="light-only block h-auto w-full"
           />
           <figcaption className="sr-only">Illustration, not a screenshot of the running app</figcaption>
         </figure>
@@ -162,7 +184,7 @@ function ProjectCard({
                     data-cursor-hover
                     className={
                       l.primary
-                        ? 'inline-flex items-center gap-1.5 rounded-md bg-accent px-4 py-2.5 text-[14px] font-medium text-[#071018] transition-colors hover:bg-accent-bright'
+                        ? 'inline-flex items-center gap-1.5 rounded-md bg-accent px-4 py-2.5 text-[14px] font-medium text-on-accent transition-colors hover:bg-accent-bright'
                         : 'inline-flex items-center gap-1.5 rounded-md border border-line-strong px-4 py-2.5 text-[14px] font-medium text-ink transition-colors hover:border-accent hover:text-accent'
                     }
                   >

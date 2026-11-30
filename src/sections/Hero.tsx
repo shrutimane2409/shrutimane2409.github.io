@@ -50,7 +50,7 @@ export function Hero() {
                 e.preventDefault()
                 document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
               }}
-              className="inline-flex items-center gap-2 bg-accent px-6 py-3.5 font-mono text-[12.5px] tracking-wide text-[#100b03] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-accent-bright"
+              className="inline-flex items-center gap-2 bg-accent px-6 py-3.5 font-mono text-[12.5px] tracking-wide text-on-accent transition-transform duration-200 hover:-translate-y-0.5 hover:bg-accent-bright"
             >
               View my work &rarr;
             </a>

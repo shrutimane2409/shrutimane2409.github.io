@@ -60,14 +60,14 @@ export function OrbitSystem() {
       <svg className="orbit-system__svg" viewBox="0 0 600 600" aria-hidden="true">
         <defs>
           <linearGradient id="orbitCyan" x1="0" x2="1">
-            <stop offset="0" stopColor="#5DE7FF" stopOpacity="0.05" />
-            <stop offset="0.5" stopColor="#5DE7FF" stopOpacity="0.8" />
-            <stop offset="1" stopColor="#5DE7FF" stopOpacity="0.05" />
+            <stop offset="0" style={{ stopColor: 'var(--tone-cyan)' }} stopOpacity="0.05" />
+            <stop offset="0.5" style={{ stopColor: 'var(--tone-cyan)' }} stopOpacity="0.8" />
+            <stop offset="1" style={{ stopColor: 'var(--tone-cyan)' }} stopOpacity="0.05" />
           </linearGradient>
           <linearGradient id="orbitViolet" x1="0" x2="1">
-            <stop offset="0" stopColor="#A78BFA" stopOpacity="0.04" />
-            <stop offset="0.5" stopColor="#A78BFA" stopOpacity="0.65" />
-            <stop offset="1" stopColor="#A78BFA" stopOpacity="0.04" />
+            <stop offset="0" style={{ stopColor: 'var(--tone-violet)' }} stopOpacity="0.04" />
+            <stop offset="0.5" style={{ stopColor: 'var(--tone-violet)' }} stopOpacity="0.65" />
+            <stop offset="1" style={{ stopColor: 'var(--tone-violet)' }} stopOpacity="0.04" />
           </linearGradient>
           <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
             <feGaussianBlur stdDeviation="5" result="blur" />
@@ -77,24 +77,24 @@ export function OrbitSystem() {
 
         <ellipse className="orbit-ring" cx="300" cy="300" rx="250" ry="112" fill="none" stroke="url(#orbitCyan)" strokeWidth="1.2" />
         <ellipse className="orbit-ring" cx="300" cy="300" rx="210" ry="165" fill="none" stroke="url(#orbitViolet)" strokeWidth="1" transform="rotate(54 300 300)" />
-        <ellipse className="orbit-ring" cx="300" cy="300" rx="185" ry="95" fill="none" stroke="rgba(255,122,144,.28)" strokeWidth="1" transform="rotate(-28 300 300)" />
+        <ellipse className="orbit-ring" cx="300" cy="300" rx="185" ry="95" fill="none" style={{ stroke: 'var(--orbit-ring-rose)' }} strokeWidth="1" transform="rotate(-28 300 300)" />
 
-        <path d="M95 165 C210 75 400 75 505 180" fill="none" stroke="rgba(255,255,255,.09)" strokeDasharray="2 10" />
-        <path d="M90 430 C220 520 420 520 510 405" fill="none" stroke="rgba(255,255,255,.07)" strokeDasharray="2 12" />
+        <path d="M95 165 C210 75 400 75 505 180" fill="none" style={{ stroke: 'var(--orbit-faint)' }} strokeDasharray="2 10" />
+        <path d="M90 430 C220 520 420 520 510 405" fill="none" style={{ stroke: 'var(--orbit-faint)' }} strokeDasharray="2 12" />
 
-        <circle cx="300" cy="300" r="118" fill="rgba(7,10,18,.62)" stroke="rgba(255,255,255,.12)" />
-        <circle cx="300" cy="300" r="91" fill="rgba(10,16,28,.82)" stroke="rgba(93,231,255,.28)" />
-        <circle cx="300" cy="300" r="68" fill="rgba(15,23,42,.85)" stroke="rgba(167,139,250,.22)" />
+        <circle cx="300" cy="300" r="118" style={{ fill: 'var(--orbit-disc-1)', stroke: 'var(--orbit-edge)' }} />
+        <circle cx="300" cy="300" r="91" style={{ fill: 'var(--orbit-disc-2)', stroke: 'color-mix(in srgb, var(--tone-cyan) 30%, transparent)' }} />
+        <circle cx="300" cy="300" r="68" style={{ fill: 'var(--orbit-disc-3)', stroke: 'color-mix(in srgb, var(--tone-violet) 25%, transparent)' }} />
 
         <g filter="url(#softGlow)">
-          <circle cx="300" cy="300" r="6" fill="#5DE7FF" />
-          <circle cx="300" cy="300" r="16" fill="none" stroke="#5DE7FF" strokeOpacity=".22" />
+          <circle cx="300" cy="300" r="6" style={{ fill: 'var(--tone-cyan)' }} />
+          <circle cx="300" cy="300" r="16" fill="none" strokeOpacity=".22" style={{ stroke: 'var(--tone-cyan)' }} />
         </g>
 
         {nodes.map((node) => (
           <g key={node.label} className="orbit-node" transform={`translate(${node.x * 6} ${node.y * 6})`}>
-            <circle r="4" fill={node.tone === 'cyan' ? '#5DE7FF' : node.tone === 'violet' ? '#A78BFA' : '#FF7A90'} />
-            <circle r="10" fill="none" stroke="rgba(255,255,255,.16)" />
+            <circle r="4" style={{ fill: node.tone === 'cyan' ? 'var(--tone-cyan)' : node.tone === 'violet' ? 'var(--tone-violet)' : 'var(--tone-rose)' }} />
+            <circle r="10" fill="none" style={{ stroke: 'var(--orbit-edge)' }} />
           </g>
         ))}
       </svg>

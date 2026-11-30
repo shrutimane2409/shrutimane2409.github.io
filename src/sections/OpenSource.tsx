@@ -27,7 +27,10 @@ export function OpenSource() {
                   <span className="font-display text-lg font-extrabold uppercase tracking-tight text-ink">
                     {c.project}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 border border-[color-mix(in_srgb,#34D399_45%,transparent)] px-2 py-1 font-mono text-[11px] text-[#6EE7B7]">
+                  <span
+                    className="inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[11px]"
+                    style={{ color: 'var(--tone-green)', borderColor: 'color-mix(in srgb, var(--tone-green) 45%, transparent)' }}
+                  >
                     <GitMerge size={12} aria-hidden="true" /> {c.merged}
                   </span>
                 </div>
