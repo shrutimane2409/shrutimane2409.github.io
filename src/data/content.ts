@@ -9,13 +9,13 @@
 
 export const profile = {
   name: 'Shruti Mane',
-  role: 'Software Engineer · Backend .NET · AI',
+  role: 'Software Engineer · Full-stack .NET · AI',
   github: 'https://github.com/shrutimane2409',
   linkedin: 'https://www.linkedin.com/in/shrutimane9',
   email: 'shrutimane2409@gmail.com',
-  headline: ['Backend engineer.', 'Software people', 'can rely on.'],
+  headline: ["Hello, I'm Shruti,", 'a full-stack', 'software engineer.'],
   tagline:
-    "I'm Shruti, a software engineer with 3 years of experience building the systems that power websites and apps behind the scenes. I'm currently doing an MSc in Dublin and building AI projects that explain their answers.",
+    "A software engineer with 3 years of experience building web applications end to end, from the database and APIs to the screens people use. I'm currently doing an MSc in Dublin and building AI projects that explain their answers.",
   comment: '// most of this runs on .NET. all of it runs on discipline.',
   quickTech: ['.NET', 'C#', 'ASP.NET Core', 'Angular', 'SQL Server', 'Azure'],
 }
