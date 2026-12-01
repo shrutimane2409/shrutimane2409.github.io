@@ -8,8 +8,8 @@ export function OpenSource() {
       <div className="container-edge">
         <SectionIntro
           label="03 / Open source"
-          title="Fixes merged upstream."
-          body="Small, reviewed changes to widely used projects - working through maintainers' review, CI and contribution rules."
+          title="Accepted into open-source projects."
+          body="Small fixes reviewed and merged by the maintainers of widely used tools."
         />
 
         <ul className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">

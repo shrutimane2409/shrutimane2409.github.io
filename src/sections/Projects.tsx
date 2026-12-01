@@ -46,8 +46,8 @@ export function Projects() {
         <div className="container-edge">
           <SectionIntro
             label="01 / Professional work"
-            title="Systems I've shipped on the job."
-            body="An enterprise commerce platform under real production load, and a generative AI feature built into an existing product."
+            title="Work I've delivered for real customers."
+            body="A global online store I helped make faster and more reliable, and an AI writing tool built into an existing product."
           />
           <div className="mt-12 grid gap-6">
             <ProjectCard
@@ -72,8 +72,8 @@ export function Projects() {
         <div className="container-edge">
           <SectionIntro
             label="02 / Independent engineering"
-            title="Selected projects."
-            body="One clear summary, the strongest engineering proof, and a direct path to explore each project."
+            title="Projects I've built on my own."
+            body="Each one tackles a real problem end to end, with links to try it or read the code."
           />
           <div className="mt-12 grid gap-6">
             <ProjectCard

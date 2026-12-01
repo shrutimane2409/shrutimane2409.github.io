@@ -5,7 +5,7 @@ export function Stack() {
   return (
     <section id="stack" className="border-b border-line py-20 md:py-28">
       <div className="container-edge">
-        <SectionIntro label="04 / Stack" title="The stack." />
+        <SectionIntro label="04 / Stack" title="Tools I work with." />
 
         <p className="mt-6 flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.14em] text-muted">
           <span

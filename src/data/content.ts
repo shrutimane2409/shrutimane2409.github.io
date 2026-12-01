@@ -9,13 +9,13 @@
 
 export const profile = {
   name: 'Shruti Mane',
-  role: 'Software Engineer / Backend .NET · Distributed Systems · Applied AI',
+  role: 'Software Engineer · Backend .NET · AI',
   github: 'https://github.com/shrutimane2409',
   linkedin: 'https://www.linkedin.com/in/shrutimane9',
   email: 'shrutimane2409@gmail.com',
-  headline: ['Backend engineer.', '.NET, distributed', 'systems & AI.'],
+  headline: ['Backend engineer.', 'Software people', 'can rely on.'],
   tagline:
-    "I'm Shruti - a software engineer with 3 years of production .NET experience. I build backend systems and APIs, and I'm taking that foundation into distributed systems and applied AI. At work, I load-tested an eCommerce platform to 400 concurrent users and cut response times by up to 64%.",
+    "I'm Shruti, a software engineer with 3 years of experience building the systems that power websites and apps behind the scenes. I'm currently doing an MSc in Dublin and building AI projects that explain their answers.",
   comment: '// most of this runs on .NET. all of it runs on discipline.',
   quickTech: ['.NET', 'C#', 'ASP.NET Core', 'Angular', 'SQL Server', 'Azure'],
 }
@@ -23,21 +23,21 @@ export const profile = {
 // Headline numbers pulled straight from the resume - used as quick, scannable
 // proof points rather than buried in a paragraph.
 export const heroStats = [
-  { value: '3 yrs', label: 'Production .NET' },
-  { value: '-64%', label: 'Max response-time cut' },
-  { value: '400', label: 'Users load-tested' },
-  { value: '2', label: 'Upstream PRs merged' },
+  { value: '3 yrs', label: 'Industry experience' },
+  { value: 'up to 64%', label: 'Faster response times' },
+  { value: '400', label: 'Users handled at once' },
+  { value: '2', label: 'Open-source fixes merged' },
 ]
 
 // -------------------------- About me / photo ------------------------------
 
 export const aboutMe = {
   label: 'Who I am',
-  heading: "A .NET engineer, expanding outward.",
+  heading: 'Building on a strong .NET foundation.',
   intro:
-    "I'm a full-stack .NET developer with around 3 years of experience building enterprise web applications, REST APIs and eCommerce platforms - mostly in C#, ASP.NET Core, Angular, SQL Server and Azure.",
+    "I'm a software engineer with about 3 years of experience building web applications and the systems behind them, mostly with Microsoft .NET, Angular, SQL Server and Azure.",
   body:
-    "I started my career building web applications with .NET, APIs, databases and Angular - first at Capgemini, then leading backend and performance work on an eCommerce platform at Amla Commerce. Along the way I got curious about what happens beyond a single application: how services talk to each other, how things get handled when they go wrong, and more recently, how AI fits into all of this. That curiosity is a big part of why I'm doing an MSc in Computer Science in Dublin now - building on the professional foundation rather than starting over.",
+    "I started at Capgemini, building features for a platform that tracks 37,000+ airport assets, and was promoted to Senior Analyst. At Amla Commerce I led the performance work on a global online store, making key pages up to 64% faster. Along the way I got curious about the bigger picture: how systems stay reliable when parts fail, and how AI can be useful without being trusted blindly. That's why I'm now doing an MSc in Computer Science at UCD in Dublin.",
 }
 
 // -------------------------- Experience (resume) --------------------------------
@@ -78,12 +78,12 @@ export const experience: ExperienceRole[] = [
     ],
     projectId: 'schoolwear',
     displayTitle: 'Software Engineer',
-    headline: 'Backend performance · eCommerce',
-    short: 'Built .NET services and REST APIs for a global commerce platform. Led load testing and backend optimization across catalog, cart, checkout and order workflows.',
+    headline: 'Performance & backend · online retail',
+    short: 'Built the services behind a global online store and led the work to make it faster across product pages, cart, checkout and orders.',
     metrics: [
-      { value: '-64%', label: 'response time' },
-      { value: '400', label: 'concurrent users' },
-      { value: '~80K', label: 'requests' },
+      { value: 'up to 64%', label: 'faster' },
+      { value: '400', label: 'users at once' },
+      { value: '~80K', label: 'requests tested' },
     ],
   },
   {
@@ -104,11 +104,11 @@ export const experience: ExperienceRole[] = [
       'Mentored and led a team of 3 interns in .NET backend development (ASP.NET Core, SQL Server, REST APIs), sharing practices and Agile ways of working.',
     ],
     displayTitle: 'Senior Analyst',
-    headline: '.NET full-stack · airport operations',
-    short: 'Built REST APIs and Angular features for an airport operations platform tracking 37K+ assets. Promoted from Analyst to Senior Analyst.',
+    headline: 'Full-stack · airport operations',
+    short: 'Built features for a platform tracking 37,000+ airport assets, from the database to the screens people use. Promoted from Analyst to Senior Analyst.',
     metrics: [
-      { value: '37K+', label: 'assets' },
-      { value: '25+', label: 'secured API endpoints' },
+      { value: '37K+', label: 'assets tracked' },
+      { value: '25+', label: 'secured APIs' },
       { value: '3', label: 'interns mentored' },
     ],
   },
@@ -162,18 +162,18 @@ export const schoolWear = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'School Wear eCommerce Platform',
-  kind: 'Professional · eCommerce at scale',
-  summary: 'A B2B/B2C eCommerce platform on Znode for global school-wear operations - catalog, inventory, pricing, orders and admin workflows.',
+  kind: 'Professional · Online retail',
+  summary: 'An online store selling school uniforms to schools and families worldwide, covering the catalogue, stock, pricing and orders.',
   highlights: [
-    'Built backend APIs, ERP integrations and Elasticsearch product search.',
-    'Measured first: JMeter load tests located bottlenecks before any code changed.',
-    'Up to 64% faster at 400 concurrent users (~80K requests), ~0.01% errors.',
+    'Built the services behind the catalogue, search and orders.',
+    'Tested under heavy traffic first, so fixes targeted the real slow spots.',
+    'Key pages up to 64% faster with 400 users at once and almost no errors.',
   ],
   techShort: ['.NET Core', 'ASP.NET MVC', 'Znode', 'SQL Server', 'Elasticsearch', 'Azure'],
   links: [] as ProjectLink[],
   privateNote: 'Client work - private codebase',
   category: 'Professional / Enterprise eCommerce',
-  positioning: 'Enterprise commerce, running at scale across a global catalog.',
+  positioning: 'A global online store, made faster and ready for busy days.',
   description:
     'A B2B/B2C eCommerce platform built on Znode, supporting global school-wear operations across catalog, inventory, customer, order and administrative workflows - load-tested and optimized under real traffic.',
   tech: ['.NET Core', 'ASP.NET MVC', 'Znode', 'SQL Server', 'REST APIs', 'Azure Blob Storage', 'Elasticsearch', 'Azure DevOps'],
@@ -199,18 +199,18 @@ export const contentGen = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'ContentGen',
-  kind: 'Professional · Generative AI',
-  summary: 'A full-stack generative AI app that turns a prompt into publish-ready content and suggestions through OpenAI-powered LLMs.',
+  kind: 'Professional · AI writing tool',
+  summary: "An AI tool that writes product content and suggestions from a short prompt, using OpenAI's models.",
   highlights: [
-    'Built ASP.NET Core REST APIs orchestrating requests to OpenAI LLMs.',
-    'Input validation and structured error handling around every LLM call.',
-    'Delivered components and endpoints ~25% faster with GitHub Copilot.',
+    'Built the services that talk to OpenAI.',
+    "Added checks so bad input or AI hiccups don't break the app.",
+    'Delivered features about 25% faster with GitHub Copilot.',
   ],
   techShort: ['ASP.NET Core', 'Angular', 'TypeScript', 'OpenAI API'],
   links: [] as ProjectLink[],
   privateNote: 'Work project - private codebase',
   category: 'Professional / Generative AI',
-  positioning: 'Turning a prompt into production-ready content.',
+  positioning: 'Turns a short prompt into ready-to-publish content.',
   description:
     'A full-stack Generative AI application using ASP.NET Core REST APIs and Angular to generate content and suggestions through OpenAI-powered LLMs.',
   tech: ['ASP.NET Core', 'Angular', 'TypeScript', 'OpenAI API', 'LLMs', 'GitHub Copilot'],
@@ -230,12 +230,12 @@ export const compass = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'Compass',
-  kind: 'AI agents · RAG',
-  summary: "A .NET and Python counsellor for Indian students comparing master's programmes in Ireland, with every eligibility result, cost and answer explained.",
+  kind: 'AI app · Live',
+  summary: 'Students often pay consultants who may favour partner universities. Compass compares 24 courses across 8 Irish universities by eligibility, real total cost and fit, and links every fact to its official source.',
   highlights: [
-    '.NET decides eligibility and total cost; AI handles fit and explanations.',
-    'Retrieval scored hit@6 1.00 and MRR 0.84 across 12 evaluation questions.',
-    'Four-call, read-only agent; shortlist and costs still work if AI is unavailable.',
+    'Eligibility and cost are calculated by code, never guessed by AI.',
+    'The right official page came up in its top results for all 12 test questions.',
+    'The shortlist and costs still work even when the AI is down.',
   ],
   techShort: ['.NET 10', 'ASP.NET Core', 'Python', 'LangGraph', 'PostgreSQL + pgvector', 'React'],
   links: [
@@ -245,7 +245,7 @@ export const compass = {
   category: 'Independent / AI Agents + RAG',
   github: 'https://github.com/shrutimane2409/compass',
   live: 'https://compass-tau-three.vercel.app',
-  positioning: 'Study-abroad recommendations grounded in official university data.',
+  positioning: "Helps students choose a master's in Ireland, without the sales pitch.",
   description:
     "An independent counsellor for Indian students choosing a master's in Ireland. It ranks courses by eligibility, real total cost and fit, explains every result, and links every fact to the official page it came from - built on .NET, Python, LangGraph and PostgreSQL + pgvector.",
   tech: ['C#', '.NET 10', 'ASP.NET Core', 'Python', 'FastAPI', 'LangGraph', 'LangChain', 'PostgreSQL + pgvector', 'React', 'TypeScript', 'OpenTelemetry'],
@@ -278,12 +278,12 @@ export const settleFlow = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'SettleFlow',
-  kind: 'Distributed systems · Payments',
-  summary: 'A .NET 10 and Kafka-compatible platform that demonstrates payment, fraud, settlement, ledger and reconciliation workflows. The acquirer is simulated; no real money moves.',
+  kind: 'Payments · Simulation',
+  summary: 'A working model of how card payments travel from checkout to the merchant, covering fraud checks, settlement, payouts and accounting, built as separate services. No real money moves.',
   highlights: [
-    'Transactional outbox/inbox and idempotent processing across services.',
-    'Double-entry ledger, payouts, retries, circuit breaker and replayable DLQ.',
-    'Local k6 run: 50 payments/s, API p95 3.6 ms, zero errors in 3,001 requests.',
+    'Payments are recorded safely even if a service crashes midway.',
+    'Retries and safety switches stop one failure from spreading.',
+    'Handled 50 payments a second with zero errors in a 3,000-request load test.',
   ],
   techShort: ['.NET 10', 'ASP.NET Core', 'Kafka / Redpanda', 'PostgreSQL', 'Kubernetes', 'OpenTelemetry'],
   links: [
@@ -294,7 +294,7 @@ export const settleFlow = {
   github: 'https://github.com/shrutimane2409/SettleFlow',
   docs: 'https://github.com/shrutimane2409/SettleFlow/blob/main/docs/performance.md',
   docsLabel: 'Performance notes',
-  positioning: 'A payment-processing simulation built around reliable event flows.',
+  positioning: 'A payment system designed so no payment is lost or charged twice.',
   description:
     'A payment-processing simulation: payments flow from an ASP.NET Core API through Kafka/Redpanda to independent Fraud, Settlement and Notification services, with a double-entry ledger, payouts and reconciliation - built on .NET 10 and PostgreSQL. The acquirer is simulated; no real money moves.',
   tech: ['C#', '.NET 10', 'ASP.NET Core', 'PostgreSQL', 'Kafka / Redpanda', 'React', 'Docker', 'Kubernetes / Helm', 'OpenTelemetry', 'Prometheus', 'Grafana'],
@@ -329,12 +329,12 @@ export const aiToolkit = {
   accent: 'var(--color-accent)',
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'QueryPilot',
-  kind: 'GenAI · Backend · MVP',
-  summary: 'An MVP assistant that turns plain-English questions into SQL for PostgreSQL - and refuses to run anything that fails its safety checks.',
+  kind: 'AI tool · Early version',
+  summary: 'Type "Show me customers from Dublin" and it writes the database query, checking it first and only ever reading data, never changing it.',
   highlights: [
-    'Deterministic SqlSafetyValidator gates every AI-generated statement.',
-    'READ ONLY transactions as a second, independent defence.',
-    'Ollama, OpenAI, Groq or Gemini - switched by one config value.',
+    'Every AI-written query passes a strict safety check.',
+    "It's read-only by design, so even a missed mistake can't change data.",
+    'Works with several AI providers, including a free one that runs on your own machine.',
   ],
   techShort: ['.NET 8', 'ASP.NET Core', 'PostgreSQL', 'React', 'Ollama / Groq / Gemini', 'Docker'],
   links: [
@@ -342,7 +342,7 @@ export const aiToolkit = {
   ] as ProjectLink[],
   category: 'Independent / GenAI + Backend - MVP',
   github: 'https://github.com/shrutimane2409/AI-Toolkit',
-  positioning: 'Natural language in. Validated, read-only SQL out.',
+  positioning: 'Ask a database a question in plain English, safely.',
   description:
     'An MVP natural-language-to-SQL assistant for PostgreSQL: every AI-generated statement must pass a deterministic safety gate, then runs in a read-only transaction - built on .NET 8, ASP.NET Core, Clean Architecture and a React/TypeScript interface.',
   tech: ['C#', '.NET 8', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript', 'Ollama / OpenAI / Groq / Gemini', 'Docker'],
@@ -381,7 +381,7 @@ export const openSource = [
     pr: '#27715',
     url: 'https://github.com/apache/pulsar/pull/27715',
     title: 'Pass consumerName from consumerProperties to subscribe() in the Python function runtime',
-    summary: 'A consumer name set through consumerProperties was not reaching subscribe() in Python Functions; the runtime now passes it through.',
+    summary: 'Fixed a bug where a setting in its Python functions was silently ignored.',
     merged: 'Merged Nov 2026',
     lang: 'Python',
   },
@@ -391,7 +391,7 @@ export const openSource = [
     pr: '#5956',
     url: 'https://github.com/open-telemetry/opentelemetry-python/pull/5956',
     title: 'Fix ReadableSpan.attributes type hint',
-    summary: 'Corrected the type annotation of ReadableSpan.attributes, which never returns None, so type checkers stop flagging valid code.',
+    summary: 'Corrected a type hint so developer tools stop flagging valid code.',
     merged: 'Merged Nov 2026',
     lang: 'Python',
   },
@@ -460,7 +460,7 @@ export const stackToProjects: Record<string, string[]> = {
 export const contact = {
   heading: "Let's build something.",
   body:
-    "I'm looking for backend or full-stack roles where I can build on my .NET background while growing into distributed systems and AI. Happy to talk about any of the projects or open-source work above, or just chat about .NET and system design.",
+    "I'm looking for backend or full-stack software engineering roles in Ireland or remote, where I can bring my .NET experience and keep growing in cloud and AI. I'd love to talk about any of the work above.",
   github: 'https://github.com/shrutimane2409',
   linkedin: 'https://www.linkedin.com/in/shrutimane9',
   email: 'shrutimane2409@gmail.com',

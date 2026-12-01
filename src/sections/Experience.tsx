@@ -12,7 +12,7 @@ export function Experience() {
         <SectionIntro
           label="05 / Career"
           title="Experience & education."
-          body="A clear progression from enterprise .NET engineering to backend performance work, alongside current postgraduate study."
+          body="Three years in industry, from enterprise software at Capgemini to performance work at Amla Commerce, and now an MSc in Dublin."
         />
 
         <GroupLabel>Professional experience</GroupLabel>
