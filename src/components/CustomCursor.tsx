@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 
 export function CustomCursor() {
+  const enabled = useMediaQuery('(hover: hover) and (pointer: fine)')
+  return enabled ? <CursorDot /> : null
+}
+
+function CursorDot() {
   const dotRef = useRef<HTMLDivElement>(null)
-  const [enabled, setEnabled] = useState(false)
   const [hovering, setHovering] = useState(false)
   const [hidden, setHidden] = useState(true)
 
   useEffect(() => {
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    setEnabled(canHover)
-    if (!canHover) return
-
     let x = 0
     let y = 0
-    let raf = 0
 
     const move = (e: PointerEvent) => {
       x = e.clientX
@@ -25,8 +25,8 @@ export function CustomCursor() {
     }
 
     const over = (e: PointerEvent) => {
-      const target = e.target as HTMLElement
-      setHovering(!!target.closest('[data-cursor-hover]'))
+      const target = e.target
+      setHovering(target instanceof Element && !!target.closest('[data-cursor-hover]'))
     }
 
     const leaveWindow = () => setHidden(true)
@@ -41,11 +41,8 @@ export function CustomCursor() {
       window.removeEventListener('pointerover', over)
       window.removeEventListener('pointerleave', leaveWindow)
       document.body.classList.remove('no-cursor')
-      cancelAnimationFrame(raf)
     }
   }, [])
-
-  if (!enabled) return null
 
   return (
     <div
