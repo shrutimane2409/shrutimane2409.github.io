@@ -9,24 +9,24 @@
 
 export const profile = {
   name: 'Shruti Mane',
-  role: 'Software Engineer · Full-stack .NET · AI',
+  role: 'Software Engineer · .NET / Backend · Applied AI',
   github: 'https://github.com/shrutimane2409',
   linkedin: 'https://www.linkedin.com/in/shrutimane9',
   email: 'shrutimane2409@gmail.com',
-  headline: ["Hello, I'm Shruti,", 'a full-stack', 'software engineer.'],
+  headline: ["Hello, I'm Shruti,", 'a backend-focused', 'software engineer.'],
   tagline:
-    "A software engineer with 3 years of experience building web applications end to end, from the database and APIs to the screens people use. I'm currently doing an MSc in Dublin and building AI projects that explain their answers.",
+    "A software engineer with 3+ years of experience building .NET applications end to end, with a focus on backend systems, APIs and reliability. I'm currently doing an MSc in Dublin and building AI projects that explain their answers.",
   comment: '// most of this runs on .NET. all of it runs on discipline.',
-  quickTech: ['.NET', 'C#', 'ASP.NET Core', 'Angular', 'SQL Server', 'Azure'],
+  quickTech: ['.NET', 'C#', 'ASP.NET Core', 'SQL Server', 'PostgreSQL', 'Python'],
 }
 
 // Headline numbers pulled straight from the resume - used as quick, scannable
 // proof points rather than buried in a paragraph.
 export const heroStats = [
-  { value: '3 yrs', label: 'Industry experience' },
+  { value: '3+ yrs', label: 'Industry experience' },
   { value: 'up to 64%', label: 'Faster response times' },
   { value: '400', label: 'Users handled at once' },
-  { value: '2', label: 'Open-source fixes merged' },
+  { value: '8', label: 'Open-source PRs merged' },
 ]
 
 // -------------------------- About me / photo ------------------------------
@@ -234,7 +234,7 @@ export const compass = {
   summary: 'Students often pay consultants who may favour partner universities. Compass compares 24 courses across 8 Irish universities by eligibility, real total cost and fit, and links every fact to its official source.',
   highlights: [
     'Eligibility and cost are calculated by code, never guessed by AI.',
-    'The right official page came up in its top results for all 12 test questions.',
+    'Retrieval evaluation checks whether the expected official source is returned.',
     'The shortlist and costs still work even when the AI is down.',
   ],
   techShort: ['.NET 10', 'ASP.NET Core', 'Python', 'LangGraph', 'PostgreSQL + pgvector', 'React'],
@@ -251,7 +251,7 @@ export const compass = {
   tech: ['C#', '.NET 10', 'ASP.NET Core', 'Python', 'FastAPI', 'LangGraph', 'LangChain', 'PostgreSQL + pgvector', 'React', 'TypeScript', 'OpenTelemetry'],
   keyAreas: [
     'Deterministic .NET rules engine decides eligibility and total cost - AI can rank by fit, never change a fact',
-    'RAG over official university pages with checked citations (hit@6 = 1.00, MRR = 0.84 on real student questions)',
+    'RAG over official university pages with checked citations and exact-page retrieval evaluation',
     'Step-limited LangGraph counsellor agent with read-only tools, plus a what-if budget simulator',
     'Resilience built in: circuit breaker, Groq to Gemini fallback, rate limits and graceful degradation',
     'Deployed on free tiers (Vercel, Render, Neon) with CI, nightly golden-profile checks and uptime monitoring',
@@ -261,8 +261,8 @@ export const compass = {
     role: 'Solo project: designed and built end to end - .NET API, Python AI service, React frontend, data curation and deployment.',
     decision: 'Deterministic code decides facts; AI only interprets, ranks by fit and explains. The trade-off is a stricter, smaller scope in exchange for answers a student can trust.',
     safeguard: 'Never falsely green: unpublished requirements show "Check requirements". Chat links are checked against retrieved sources, the agent is capped at 4 read-only tool calls, and if every LLM is down the shortlist and costs still work.',
-    evidence: ['hit@6 = 1.00', 'MRR = 0.84', 'Nightly golden-profile checks', 'xUnit + pytest + Vitest in CI'],
-    evidenceNote: 'Retrieval scores from the project evaluation over 12 real student questions.',
+    evidence: ['Source-labelled retrieval cases', 'Nightly golden-profile checks', 'xUnit + pytest + Vitest in CI'],
+    evidenceNote: 'The exact-page retrieval evaluation is stronger than the original substring match; updated live scores are not yet reported.',
   } satisfies CaseStudy,
   split: [
     { code: 'Eligibility', ai: 'Understanding interests and goals' },
@@ -283,7 +283,7 @@ export const settleFlow = {
   highlights: [
     'Payments are recorded safely even if a service crashes midway.',
     'Retries and safety switches stop one failure from spreading.',
-    'Handled 50 payments a second with zero errors in a 3,000-request load test.',
+    'Project-reported local benchmark: 50 payments/s, zero API errors across 3,001 requests.',
   ],
   techShort: ['.NET 10', 'ASP.NET Core', 'Kafka / Redpanda', 'PostgreSQL', 'Kubernetes', 'OpenTelemetry'],
   links: [
@@ -310,7 +310,7 @@ export const settleFlow = {
     decision: 'Every step is an independent service connected only by Kafka events, made safe with a transactional outbox and inbox. The trade-off is extra tables and a publisher in every service - handled with a retention job and FOR UPDATE SKIP LOCKED.',
     safeguard: 'The first load test passed every API threshold but the pipeline fell behind and dead-lettered 38 healthy payments. Fixed with one ordered lane per partition (3 to 12 partitions) and a circuit breaker that pauses instead of burning retries.',
     evidence: ['50 payments/s for 60 s', 'API p95 3.6 ms', 'Time-to-settle p95 1.75 s', '0 errors / 3,001', 'Max consumer lag 1'],
-    evidenceNote: 'Local k6 run on one laptop: full docker compose stack (14 containers), one replica each, simulated acquirer with 10% random timeouts.',
+    evidenceNote: 'Historical project-reported local k6 run on one laptop: full Docker Compose stack (14 containers), one replica each, simulated acquirer with 10% random timeouts. Not independently rerun.',
   } satisfies CaseStudy,
   pipeline: [
     { id: 'initiated', label: 'Payment Initiated', status: 'payment.initiated' },
@@ -330,45 +330,46 @@ export const aiToolkit = {
   accentGlow: 'rgba(93,231,255,0.22)',
   name: 'QueryPilot',
   kind: 'AI tool · Early version',
-  summary: 'Type "Show me customers from Dublin" and it writes the database query, checking it first and only ever reading data, never changing it.',
+  summary: 'Natural-language-to-SQL prototype for PostgreSQL, screening generated queries before read-only execution on synthetic data.',
   highlights: [
-    'Every AI-written query passes a strict safety check.',
-    "It's read-only by design, so even a missed mistake can't change data.",
+    'Generated queries pass a deterministic regex screening gate.',
+    'Read-only transactions, timeouts and returned-row limits provide additional safeguards.',
     'Works with several AI providers, including a free one that runs on your own machine.',
   ],
-  techShort: ['.NET 8', 'ASP.NET Core', 'PostgreSQL', 'React', 'Ollama / Groq / Gemini', 'Docker'],
+  techShort: ['.NET 8', 'ASP.NET Core', 'PostgreSQL', 'React', 'Ollama / OpenAI', 'Docker'],
   links: [
-    { label: 'Source', href: 'https://github.com/shrutimane2409/AI-Toolkit', primary: true },
+    { label: 'Source', href: 'https://github.com/shrutimane2409/QueryPilot', primary: true },
+    { label: 'Hosted variant', href: 'https://github.com/shrutimane2409/AI-Toolkit' },
   ] as ProjectLink[],
   category: 'Independent / GenAI + Backend - MVP',
-  github: 'https://github.com/shrutimane2409/AI-Toolkit',
-  positioning: 'Ask a database a question in plain English, safely.',
+  github: 'https://github.com/shrutimane2409/QueryPilot',
+  positioning: 'Ask a demo database a question in plain English.',
   description:
     'An MVP natural-language-to-SQL assistant for PostgreSQL: every AI-generated statement must pass a deterministic safety gate, then runs in a read-only transaction - built on .NET 8, ASP.NET Core, Clean Architecture and a React/TypeScript interface.',
   tech: ['C#', '.NET 8', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript', 'Ollama / OpenAI / Groq / Gemini', 'Docker'],
   keyAreas: [
-    'Provider-agnostic SQL generation - local Ollama (Llama 3.2), OpenAI, Groq or Gemini, switched by one config value',
+    'Provider-agnostic SQL generation: local Ollama (Llama 3.2) or OpenAI; Groq and Gemini in the separate hosted variant',
     'Deterministic, unit-tested SqlSafetyValidator in front of execution, plus READ ONLY transactions as a second defence',
     'Explanations of existing queries and plain-English diagnosis of PostgreSQL errors',
     'Clean Architecture, xUnit unit and integration tests, Docker Compose and GitHub Actions CI',
   ],
   caseStudy: {
     role: 'Solo project: designed and built the API, validator, provider integrations and React interface.',
-    decision: 'Never trust AI-generated SQL to run unsupervised. Two independent layers - a deterministic validator, then read-only execution - so a validator bug still cannot write.',
+    decision: 'Never trust AI-generated SQL to run unsupervised. Screen generated SQL before execution, and apply read-only transaction and timeout controls at the database. Regex screening is not a full SQL parser.',
     safeguard: '"Delete all customers" is blocked with a reason and nothing reaches the database.',
     evidence: ['Validator unit tests', 'PostgreSQL integration tests', 'CI on every push'],
-    evidenceNote: 'Current scope is the safe-execution MVP. Next on the roadmap: conversation memory across turns, auth, per-user rate limiting and query history.',
+    evidenceNote: 'Prototype only; use synthetic data. Authentication, tenant isolation and parser-level validation remain follow-up work.',
   } satisfies CaseStudy,
   usedInProject: ['Natural language to SQL', 'Deterministic SQL validation before execution', 'Read-only transactions', 'Query explanation and error diagnosis'],
-  exploring: ['Conversation memory across turns', 'Auth and per-user rate limiting', 'Query history'],
-  demoQuestion: 'Show me customers from Dublin',
-  demoSql: 'SELECT * FROM customers\nWHERE city = \'Dublin\';',
-  demoChecks: ['SELECT statement', 'Read-only', 'Allowed table'],
+  exploring: ['Parser-level SQL validation', 'Auth and per-user rate limiting', 'Query history'],
+  demoQuestion: 'Show me customers from Ireland',
+  demoSql: 'SELECT * FROM customers\nWHERE country = \'Ireland\'\nLIMIT 500;',
+  demoChecks: ['SELECT statement', 'No blocked keyword', 'Row limit'],
   demoNote: 'Illustrative example of the flow, not a live query.',
   demoResult: [
-    { id: 1, name: 'Acme Ltd', city: 'Dublin', created_at: '2024-01-15' },
-    { id: 2, name: 'Global Co', city: 'Dublin', created_at: '2024-02-20' },
-    { id: 3, name: 'Tech Solutions', city: 'Dublin', created_at: '2024-03-10' },
+    { id: 1, name: 'Acme Ltd', country: 'Ireland', created_at: '2024-01-15' },
+    { id: 2, name: 'Global Co', country: 'Ireland', created_at: '2024-02-20' },
+    { id: 3, name: 'Tech Solutions', country: 'Ireland', created_at: '2024-03-10' },
   ],
 }
 
@@ -394,6 +395,66 @@ export const openSource = [
     summary: 'Corrected a type hint so developer tools stop flagging valid code.',
     merged: 'Merged Nov 2026',
     lang: 'Python',
+  },
+  {
+    "id": "mcp",
+    "project": "Model Context Protocol C# SDK",
+    "pr": "#2050",
+    "url": "https://github.com/modelcontextprotocol/csharp-sdk/pull/2050",
+    "title": "Don't send a cached protocol version header with initialize",
+    "summary": "Corrected initialization header handling.",
+    "merged": "Merged",
+    "lang": "C#"
+  },
+  {
+    "id": "otel-sampler",
+    "project": "OpenTelemetry Python",
+    "pr": "#5966",
+    "url": "https://github.com/open-telemetry/opentelemetry-python/pull/5966",
+    "title": "Fix composite sampler returning intent attributes for dropped spans",
+    "summary": "Corrected sampler behavior for dropped spans.",
+    "merged": "Merged",
+    "lang": "Python"
+  },
+  {
+    "id": "otel-probability",
+    "project": "OpenTelemetry Python",
+    "pr": "#5972",
+    "url": "https://github.com/open-telemetry/opentelemetry-python/pull/5972",
+    "title": "Rename ComposableTraceIDRatioBased to ComposableProbability",
+    "summary": "Aligned the composable probability sampler name.",
+    "merged": "Merged",
+    "lang": "Python"
+  },
+  {
+    "id": "hop",
+    "project": "Apache Hop",
+    "pr": "#9746",
+    "url": "https://github.com/apache/hop/pull/9746",
+    "title": "File metadata: write charset and delimiter as Strings",
+    "summary": "Fixed serialization of file metadata fields.",
+    "merged": "Merged",
+    "lang": "Java"
+  },
+  {
+    "id": "maven-ejb",
+    "project": "Apache Maven EJB Plugin",
+    "pr": "#262",
+    "url": "https://github.com/apache/maven-ejb-plugin/pull/262",
+    "title": "Remove deprecated Maven 3 API from MavenProjectBasicStub",
+    "summary": "Removed deprecated Maven 3 API usage from a test stub.",
+    "merged": "Merged",
+    "lang": "Java"
+  },
+  {
+    "id": "maven-changes",
+    "project": "Apache Maven Changes Plugin",
+    "pr": "#702",
+    "url": "https://github.com/apache/maven-changes-plugin/pull/702",
+    "title": "Remove deprecated Maven 3 repository API from Jira unicode test",
+    "summary": "Removed deprecated repository API usage in the Jira Unicode test.",
+    "merged": "Merged",
+    "lang": "Java"
   },
 ]
 
