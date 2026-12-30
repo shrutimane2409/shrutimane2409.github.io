@@ -562,7 +562,7 @@ function QueryPilotVisual() {
         <table className="w-full min-w-[340px] border-collapse font-mono text-[11px]">
           <thead>
             <tr className="border-b border-line text-muted-2">
-              {['id', 'name', 'city', 'created_at'].map((h) => (
+              {['id', 'name', 'country', 'created_at'].map((h) => (
                 <th key={h} className="px-2.5 py-1.5 text-left font-normal">
                   {h}
                 </th>
@@ -574,7 +574,7 @@ function QueryPilotVisual() {
               <tr key={row.id} className="border-b border-line/60 text-ink last:border-0">
                 <td className="px-2.5 py-1.5">{row.id}</td>
                 <td className="px-2.5 py-1.5">{row.name}</td>
-                <td className="px-2.5 py-1.5">{row.city}</td>
+                <td className="px-2.5 py-1.5">{row.country}</td>
                 <td className="px-2.5 py-1.5">{row.created_at}</td>
               </tr>
             ))}
