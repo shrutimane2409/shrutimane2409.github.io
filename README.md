@@ -41,11 +41,13 @@ identity rather than a one-off effect. It's skipped entirely under `prefers-redu
 ## Running locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 ```bash
+npm run lint
+npm run check:content
 npm run build     # production build to dist/
 npm run preview   # serve the production build locally
 ```
@@ -59,7 +61,7 @@ project scenes, stack layers, experience, education and contact links all live t
 
 ### Option A - GitHub Actions (recommended)
 
-Already set up at `.github/workflows/deploy.yml`, deploys on every push to `main`.
+Pull requests run lint, content consistency checks and a production build via `.github/workflows/validate.yml`; they cannot deploy Pages. `.github/workflows/deploy.yml` deploys on every push to `main`.
 In **Settings -> Pages**, set **Source** to **GitHub Actions**.
 
 If deploying to a project page (`github.io/<repo-name>/`), set `base` in `vite.config.ts`
@@ -82,7 +84,6 @@ to match your actual URL.
 
 - Respects `prefers-reduced-motion` throughout - the schematic proximity glow, hero entrance,
   timeline fill and scroll-reveal all degrade gracefully.
-- No WebGL, no large bundles - production JS is under 340KB uncompressed with no code-split
-  chunk needed.
+- No WebGL. Use the actual Vite build output to track JavaScript bundle sizes; avoid treating historical measurements as fixed guarantees.
 - Keyboard-navigable, with visible focus states and `aria-pressed` / `aria-current` on
   interactive controls.
